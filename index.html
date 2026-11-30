@@ -66,6 +66,12 @@
   .lede { color: var(--ink-2); font-size: clamp(19px, 1.35vw, 22px); max-width: 36em; }
 
   /* ---- Header: full-width, frosted when scrolled ---- */
+  .santa-strip { position: relative; z-index: 11; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; padding: 9px 16px; background: linear-gradient(90deg, #6E1325, #B8243A 50%, #6E1325); color: #fff; font-size: 16px; line-height: 1.35; text-align: center; }
+  .santa-strip a { color: #FFE2A8; font-weight: 700; text-underline-offset: 3px; }
+  .santa-strip a:hover { color: #fff; }
+  .santa-strip[hidden] { display: none; }
+  .santa-strip .ss-short { display: none; }
+  @media (max-width: 640px) { .santa-strip { font-size: 15px; gap: 6px; padding: 8px 12px; } .santa-strip .ss-long { display: none; } .santa-strip .ss-short { display: inline; } }
   .bar { position: sticky; top: 0; z-index: 10; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
   .bar.scrolled { background: rgba(5, 13, 23, .72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); border-bottom-color: var(--edge); }
   .top { display: flex; align-items: center; justify-content: space-between; height: 124px; }
@@ -373,6 +379,8 @@
 <!-- Launch switch: change data-launch to "live" on launch day. "pre" shows
      the waitlist; "live" shows prices and sends people to sign up. -->
 <body data-launch="live">
+  <div class="santa-strip" id="santa-strip">🎅 <span class="ss-long">Flying with kids this Christmas? Follow Santa's sleigh live on Christmas Eve:</span><span class="ss-short">Track Santa live on Christmas Eve:</span> <a href="https://orvixsantatracker.com/?utm_source=orvixaero&amp;utm_medium=banner">Orvix Santa Tracker</a></div>
+  <script>(function () { var d = new Date(), m = d.getMonth(), day = d.getDate(); if (!((m === 10 && day >= 15) || m === 11 || (m === 0 && day <= 6))) document.getElementById('santa-strip').hidden = true; })();</script>
   <header class="bar" id="top-bar">
   <div class="wrap top">
     <a class="brand" href="/"><img src="logo-light.png" alt="Orvix Aero" width="121" height="100"></a>
@@ -613,6 +621,7 @@
         <a href="/app/">Log in</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms of Use</a>
+        <a href="https://orvixsantatracker.com/">Orvix Santa Tracker</a>
       </nav>
     </div>
   </footer>
