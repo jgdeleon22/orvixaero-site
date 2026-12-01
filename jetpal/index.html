@@ -119,6 +119,37 @@
   @media (max-width:860px) { .hero { grid-template-columns:minmax(0,1fr) minmax(0,.8fr); min-height:auto; } section.f { grid-template-columns:minmax(0,1fr) minmax(0,.7fr); } section.f.flip .txt { order:2; } }
   @media (max-width:620px) { .hero,section.f,.plans { grid-template-columns:minmax(0,1fr); } section.f.flip .txt { order:0; } .hero { padding-top:44px; } .stage { border-radius:24px; } .hero h1 { font-size:clamp(48px,12vw,68px); } header .brand img { width:35px;height:35px; } header .brand { gap:8px;font-size:25px; } header nav a { font-size:15px; } }
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+
+  /* The hero uses a dusk horizon drawn entirely in CSS. */
+  :root { --night:#080c18; --orange-2:#ffc49f; --sky:#a8c9ff; }
+  body { background:radial-gradient(ellipse 53rem 40rem at 86% 12%,#292347,transparent),var(--night); }
+  header { border-color:#bfc8ff24; }
+  .hero { padding-block:clamp(36px,5vw,68px) 32px; }
+  .hero h1 { font-family:var(--text); font-size:clamp(47px,6.6vw,92px); line-height:.94; letter-spacing:-.064em; }
+  h1 em { margin-top:.09em; color:#ffbd98; }
+  .lede { color:#d0d5e5; max-width:27em; }
+  .stage { min-height:clamp(410px,44vw,565px); border-color:#e8acaf70; border-radius:46% 46% 24px 24px / 24% 24% 24px 24px; background:linear-gradient(165deg,#161734 3%,#323365 30%,#805784 53%,#dd857e 68%,#ffbc88 71%,#382c58 76%,#11152c 95%); box-shadow:0 34px 100px #0a071b99, inset 0 0 35px #17142c; }
+  .stage::before { inset:0; background:linear-gradient(170deg,transparent 66%,#e9a4b848 67%,transparent 70%),linear-gradient(175deg,transparent 75%,#9e7bad60 76%,transparent 83%); mask-image:none; }
+  .stage::after { width:115%; height:30%; border:1px solid #ffdfbf71; box-shadow:0 1px 18px #ffceb85a; transform:rotate(-14deg); }
+  .window-glow { position:absolute; z-index:-1; left:12%; right:12%; top:56%; height:21%; border-radius:50%; background:#ffb988; filter:blur(33px); opacity:.66; }
+  .phone { width:min(260px,78%); transform:rotate(-5deg); border-color:#ffe0d093; box-shadow:0 26px 48px #090916bc; }
+  .journey { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:#b2bad12a; border:1px solid #b2bad12a; border-radius:20px; margin:0 0 clamp(30px,6vw,76px); }
+  .journey a { display:grid; gap:2px; padding:14px clamp(13px,3vw,32px); background:#14182a; color:#fff5ef; text-decoration:none; }
+  .journey a:first-child { border-radius:19px 0 0 19px; }
+  .journey a:last-child { border-radius:0 19px 19px 0; }
+  .journey a:hover { background:#27213a; }
+  .journey span { color:#bfc9df; font-size:15px; }
+  section.f { background:radial-gradient(ellipse at 80% 76%,#2a3e70,transparent 60%),#131a30; }
+  section.f.flip { background:radial-gradient(ellipse at 20% 68%,#384069,transparent 60%),#141a32; }
+  h2 { font-family:var(--text); letter-spacing:-.045em; }
+  .extras { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+  .extras section.f { grid-template-columns:minmax(0,1fr); align-content:start; gap:22px; background:radial-gradient(ellipse at 66% 84%,#39305e,transparent 63%),#1a192d; }
+  .extras section.f.flip { background:radial-gradient(ellipse at 62% 84%,#275060,transparent 63%),#131f31; }
+  .extras section.f.flip .txt { order:0; }
+  .extras .shot { align-self:end; }
+  .end { margin:30px 0; border-radius:28px; padding-inline:20px; background:radial-gradient(ellipse at 50% 110%,#68435f,transparent 74%),#17182d; }
+  @media (prefers-reduced-motion:no-preference) { .window-glow { animation:horizon-light 7s ease-in-out 2 alternate; } @keyframes horizon-light { from { opacity:.45; } to { opacity:.78; } } }
+  @media (max-width:620px) { .hero h1 { font-size:clamp(39px,11vw,66px); } .hero h1 br { display:none; } .stage { min-height:420px; border-radius:42% 42% 22px 22px / 18% 18% 22px 22px; } .phone { width:min(205px,75%); } .extras { grid-template-columns:minmax(0,1fr); gap:0; } .journey a { padding:11px 8px; line-height:1.25; } .journey strong,.journey span { font-size:13px; } }
 </style>
 </head>
 <body>
@@ -133,16 +164,21 @@
     <div class="hero">
       <div>
         <p class="kicker">Free flight tracker for iPhone</p>
-        <h1>Your flight day, <em>made clearer.</em></h1>
-        <p class="lede">Know when to leave, where to board, and where to pick up your bags. Jetpal follows your flight and tells you what’s next in plain words.</p>
+        <h1>From your door<br> <em>to baggage claim.</em></h1>
+        <p class="lede">When should I leave? Did my gate change? Where are my bags? Jetpal follows your flight and tells you what’s next in plain words.</p>
         <div class="cta">
           <a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download on the App Store"></a>
           <a class="tour" href="#tracking">See how it works <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="stage"><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
+      <div class="stage"><div class="window-glow" aria-hidden="true"></div><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
     </div>
 
+    <div class="journey">
+      <a href="#tracking"><strong>Before takeoff</strong><span>Find your flight and gate</span></a>
+      <a href="#in-flight"><strong>In the air</strong><span>Follow your plane on the map</span></a>
+      <a href="#games"><strong>Offline games</strong><span>Play without Wi-Fi</span></a>
+    </div>
     <section class="f" id="tracking">
       <div class="txt">
         <h2>Get ready to fly</h2>
@@ -156,7 +192,7 @@
       <div class="shot"><img src="/jetpal/find.webp" alt="Finding a flight by number or route" width="600" height="1304" loading="lazy"></div>
     </section>
 
-    <section class="f flip">
+    <section class="f flip" id="in-flight">
       <div class="txt">
         <h2>Know what's waiting when you land</h2>
         <p>Watch your plane on the map while you fly, see the weather where you're going, and get the drive time from home to the airport.</p>
@@ -170,6 +206,7 @@
       <div class="shot"><img src="/jetpal/weather.webp" alt="Destination weather and the plane on the map" width="600" height="1304" loading="lazy"></div>
     </section>
 
+    <div class="extras">
     <section class="f" id="games">
       <div class="txt">
         <h2>Games for the flight, no Wi-Fi needed</h2>
@@ -188,6 +225,7 @@
       <div class="shot"><img src="/jetpal/toolkit.webp" alt="Jetpal's travel toolkit" width="600" height="1304" loading="lazy"></div>
     </section>
 
+    </div>
     <section class="f solo" id="plus">
       <div class="txt plus">
         <h2>Jetpal Plus</h2>
