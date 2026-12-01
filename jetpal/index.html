@@ -97,6 +97,44 @@
   @media(max-width:690px) { header { min-height:62px; } .brand { font-size:24px; } .brand img { width:34px; } nav { font-size:14px; } .hero,.preview,.f,.extras,.plans { grid-template-columns:minmax(0,1fr); } .hero { border-radius:24px; gap:24px; } h1 br { display:none; } .stage { min-height:0; padding-block:12px; } .phone { width:min(198px,65%); } .extras { gap:0; } .f.flip .txt { order:0; } }
   @media(max-width:780px) { .hero { grid-template-columns:minmax(0,1fr); gap:24px; } .stage { min-height:0; padding-block:18px; } .phone { width:min(210px,65%); } .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media(max-width:470px) { .feature-grid { grid-template-columns:minmax(0,1fr); } }
+
+  :root { --paper:#f8f5ed; --ink:#102d36; --muted:#405b60; --blue:#176a66; --line:#d7dfd7; }
+  .hero { background:linear-gradient(135deg,#082d37,#174550 62%,#206164); gap:clamp(22px,5vw,84px); grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:clamp(22px,4.2vw,62px); }
+  h1 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.052em; line-height:1; font-size:clamp(45px,6.1vw,91px); }
+  h1 em { color:#ffdaaa; font-style:italic; }
+  .kicker { color:#c6e7e1; }
+  .lede { color:#e5f3f0; }
+  .stage { min-height:0; padding:26px 0; }
+  .stage::before { content:none; }
+  .skyline { position:absolute; z-index:-1; inset:0 4% 0 4%; border-radius:48% 48% 39% 39% / 33% 33% 30% 30%; border:8px solid #d8d6cc; box-shadow:0 0 0 5px #091f29, inset 0 0 36px #15374691; background:radial-gradient(ellipse at 21% 65%,#ffedc9bd,transparent 27%),radial-gradient(ellipse at 85% 79%,#fff1d9a6,transparent 31%),radial-gradient(ellipse at 29% 82%,#fff5e1ad,transparent 31%),linear-gradient(#265f84 10%,#8ec2ca 46%,#fce4b8 64%,#d9ac94 73%,#536b7c 87%); }
+  .phone { width:min(234px,65%); transform:rotate(-5deg); border-color:#d0e2e3; box-shadow:12px 24px 50px #092431a6; animation:none; }
+  .preview { margin-top:25px; padding:14px 16px; background:#fff9ec; color:var(--ink); border:0; border-radius:15px; }
+  .preview h2 { text-transform:uppercase; font-size:13px; letter-spacing:.1em; }
+  .airports { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; color:#175b58; }
+  .airports span:last-child { text-align:right; }
+  .airports strong,.airports small { display:block; }
+  .airports strong { font-size:30px; line-height:1; letter-spacing:.055em; }
+  .airports small { font-size:13px; color:var(--muted); }
+  .ticket fieldset::before { border-color:#8aa39d; }
+  .ticket label::before { border-color:#27736b; background:#fff9ec; }
+  .ticket label:has(:checked) { color:#105951; }
+  .ticket label:has(:checked)::before { background:#176a66; border-color:#176a66; box-shadow:0 0 0 4px #176a6633; }
+  .ticket label:has(:focus-visible) { outline-color:#a34c20; }
+  #sample-status { min-height:0; background:#dfede5; color:#153e3e; font-size:17px; }
+  .tracking h2,.extras h2,.plus h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.04em; }
+  .feature-grid { gap:18px; }
+  .feature-grid article { display:grid; grid-template-rows:auto 1fr auto; gap:8px; border:1px solid var(--line); background:#e8f0e9; border-radius:22px; padding-bottom:0; overflow:hidden; }
+  .feature-grid article:nth-child(2) { background:#e4eef2; }
+  .feature-grid article:nth-child(3) { background:#f4e6d6; }
+  .feature-grid img { width:min(190px,82%); justify-self:center; margin:12px auto 0; border-radius:18px 18px 0 0; }
+  .explore { color:var(--muted); margin:18px 0 0; }
+  .extras #games { background:radial-gradient(ellipse at 76% 65%,#206164,transparent 59%),#102e3e; }
+  .extras .f.flip,.solo { background:#e8eee3; }
+  .paid { border-color:#3a7e70; background:#f6fffa; }
+  .price b { font-size:24px; color:#125b55; }
+  .end { background:#f6ddad; }
+  @media(max-width:780px) { .hero { grid-template-columns:minmax(0,1fr); } .stage { padding:20px 0; } .skyline { inset:0 max(4%,calc((100% - 330px)/2)); } }
+  @media(max-width:690px) { h1 br { display:initial; } .feature-grid img { width:min(165px,65%); } }
 </style>
 </head>
 <body>
@@ -111,14 +149,15 @@
     <div class="hero">
       <div>
         <p class="kicker">Free flight tracker for iPhone</p>
-        <h1>Know your flight.<br><em>Enjoy the trip.</em></h1>
-        <p class="lede">See when to leave, get gate and delay alerts, and find your bag carousel after landing. Once you’re in the air, play offline games.</p>
+        <h1>Your trip starts<br><em>before takeoff.</em></h1>
+        <p class="lede">Know when to head to the airport, where to board, and which carousel has your bags. Jetpal keeps the details handy on your iPhone.</p>
         <div class="cta">
           <a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download on the App Store"></a>
           <a class="tour" href="#flight-demo">Try the flight preview <span aria-hidden="true">↓</span></a>
         </div>
     <section class="preview" id="flight-demo" aria-labelledby="preview-title">
-      <h2 id="preview-title">Sample flight</h2>
+      <h2 id="preview-title">Sample trip</h2>
+      <p class="airports"><span><strong>SFO</strong><small>San Francisco</small></span><span aria-hidden="true">✈</span><span><strong>HNL</strong><small>Honolulu</small></span></p>
       <div class="ticket">
         <fieldset><legend>Choose a flight stage</legend>
           <label><input type="radio" name="stage" value="leave" checked><span>Departing</span></label>
@@ -129,25 +168,23 @@
       </div>
     </section>
       </div>
-      <div class="stage"><span class="orbit" aria-hidden="true"></span><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
+      <div class="stage"><div class="skyline" aria-hidden="true"></div><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
     </div>
 
 
     <section class="tracking" id="tracking" aria-labelledby="tracking-title">
-      <h2 id="tracking-title">Your flight day, covered.</h2>
+      <h2 id="tracking-title">From check-in to baggage claim.</h2>
       <div class="feature-grid">
-        <article><h3>Find your flight</h3><p>Add a flight by number or choose a route and day. See the drive time to the airport.</p></article>
-        <article><h3>Get flight alerts</h3><p>Get delay, gate-change and landing alerts. See the plane coming in to your flight.</p></article>
-        <article><h3>Follow your plane</h3><p>See your plane on the live map or keep the flight on your Lock Screen with Live Activities.</p></article>
-        <article><h3>Plan for arrival</h3><p>Check destination weather and see where to pick up your bags.</p></article>
-        <article><h3>Ask about your trip</h3><p>Use the travel helper when you have a question about your trip.</p></article>
-        <article><h3>Explore airports</h3><p>See U.S. airport delays and airline news.</p></article>
+        <article><h3>Before you leave</h3><p>Find a flight by number or route and day, check the drive time, and see the plane coming in to your flight.</p><img src="/jetpal/find.webp" width="600" height="1304" loading="lazy" alt="Jetpal flight search for San Francisco to Honolulu"></article>
+        <article><h3>At the airport and in the air</h3><p>Get delay, gate-change and landing alerts. Follow your plane on the map or from your Lock Screen with Live Activities.</p><img src="/jetpal/flight.webp" width="600" height="1304" loading="lazy" alt="Jetpal flight map and boarding timeline"></article>
+        <article><h3>When you land</h3><p>Check destination weather, find your bag carousel, and ask the travel helper about your trip.</p><img src="/jetpal/weather.webp" width="600" height="1304" loading="lazy" alt="Jetpal arrival weather forecast for Honolulu"></article>
       </div>
+      <p class="explore"><strong>Still planning?</strong> Explore U.S. airport delays and airline news in Jetpal.</p>
     </section>
     <div class="extras">
     <section class="f" id="games">
       <div class="txt">
-        <h2>Games for the flight, no Wi-Fi needed</h2>
+        <h2>Something to play at 35,000 feet</h2>
         <p>Everything plays offline: Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes and Flight Bingo.</p>
         <p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones side by side without internet.</p>
       </div>
@@ -156,7 +193,7 @@
 
     <section class="f flip">
       <div class="txt">
-        <h2>A travel toolkit in your pocket</h2>
+        <h2>Pack a travel toolkit</h2>
         <p>World clock, currency converter, packing lists, which side of the plane sees the sunset, a tip calculator and a unit converter.</p>
         <p>Make a free account with Apple, Google or email if you like, and your trips sync to your new phone.</p>
       </div>
@@ -168,7 +205,7 @@
       <div class="txt plus">
         <h2>Jetpal Plus</h2>
         <p>Start free or upgrade for more room to plan.</p>
-        <div class="plans"><section class="plan"><h3>Free</h3><p>Track up to 5 upcoming trips with ads. Watch a short ad to add one more trip.</p><p>3 travel helper questions a day.</p></section><section class="plan paid"><h3>Jetpal Plus</h3><ul class="ticks">
+        <div class="plans"><section class="plan"><h3>Free</h3><p>Track up to 5 upcoming trips with ads. Watch a short ad to add one more trip.</p><p>3 travel helper questions a day.</p></section><section class="plan paid"><h3>Jetpal Plus</h3>        <div class="price"><span><b>$14.99</b> a year, with a 1-week free trial</span><span><b>$1.99</b> a month</span></div><ul class="ticks">
           <li>No ads, including the games</li>
           <li>Unlimited trips</li>
           <li>Early warning when the plane coming in to your flight is late</li>
@@ -177,7 +214,7 @@
           <li>Your full flight passport with a yearly recap</li>
           <li>More games and a daily trivia challenge</li>
         </ul>
-        <div class="price"><span><b>$14.99</b> a year, with a 1-week free trial</span><span><b>$1.99</b> a month</span></div>
+
         </section></div>
         <p class="fine">Prices in U.S. dollars; they may differ in other countries. The subscription renews automatically unless it's turned off at least 24 hours before the end of the period. Manage or cancel it in your Apple ID settings.</p>
       </div>
