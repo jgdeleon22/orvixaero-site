@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fffdf7">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080f22">
 <title>Jetpal: Flight Tracker for iPhone</title>
 <meta name="description" content="Jetpal follows your flight in plain words: delays, gates, bags and the plane coming in, plus games that play offline in the air. Free on the App Store.">
 <link rel="canonical" href="https://orvixaero.com/jetpal/">
@@ -135,6 +135,27 @@
   .end { background:#f6ddad; }
   @media(max-width:780px) { .hero { grid-template-columns:minmax(0,1fr); } .stage { padding:20px 0; } .skyline { inset:0 max(4%,calc((100% - 330px)/2)); } }
   @media(max-width:690px) { h1 br { display:initial; } .feature-grid img { width:min(165px,65%); } }
+  :root { color-scheme:dark; --paper:#080f22; --ink:#f1f6ff; --muted:#bdcde1; --blue:#9ad8ff; --line:#354c69; }
+  body { background:radial-gradient(ellipse 70rem 40rem at 90% 0,#17304d,transparent),var(--paper); }
+  .skip { background:#142742; }
+  .hero { background:linear-gradient(120deg,#07142c,#102f51 57%,#285f8d); border:1px solid #42668a; }
+  .hero::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background:linear-gradient(90deg,#07142c 9%,#07142cc9 41%,transparent 82%),radial-gradient(ellipse 24% 21% at 100% 82%,#bcd7ec 32%,#7e9dbb80 63%,transparent 78%),radial-gradient(ellipse 26% 20% at 82% 89%,#d1deef 27%,#7895b780 63%,transparent 79%),radial-gradient(ellipse 26% 14% at 68% 91%,#a1bbd6 24%,#6b89aa70 57%,transparent 76%),radial-gradient(ellipse 41% 25% at 87% 106%,#6889af 36%,transparent 79%); }
+  .skyline { overflow:hidden; border-color:#a9c1d7; box-shadow:0 0 0 5px #09152a,inset 0 0 35px #071427a0; background:linear-gradient(#0b2a52,#376f9b 42%,#ebb491 64%,#526b8a 84%); }
+  .skyline::before { content:""; position:absolute; inset:40% -15% -8%; background:radial-gradient(ellipse 33% 28% at 10% 50%,#f1d8cf 24%,#a7b3d1 52%,transparent 72%),radial-gradient(ellipse 37% 28% at 89% 56%,#ffe5d0 27%,#9db9d2 54%,transparent 75%),radial-gradient(ellipse 36% 27% at 52% 66%,#d4dff0 27%,#859fbd 59%,transparent 78%),radial-gradient(ellipse 60% 29% at 50% 95%,#c1d3e9 26%,#7794b4 60%,transparent 79%); }
+  .preview { background:#101f38; border:1px solid #496485; }
+  .airports,.ticket label:has(:checked) { color:#a9e1ff; }
+  .ticket fieldset::before { border-color:#7696b8; }
+  .ticket label::before { background:#101f38; border-color:#a9e1ff; }
+  .ticket label:has(:checked)::before { background:#a9e1ff; border-color:#a9e1ff; }
+  .ticket label:has(:focus-visible) { outline-color:#ffdaaa; }
+  #sample-status { background:#243b59; color:#f2f7ff; }
+  .feature-grid article,.feature-grid article:nth-child(2),.feature-grid article:nth-child(3) { background:linear-gradient(155deg,#1a3150,#101c33); }
+  .extras #games { background:radial-gradient(ellipse at 76% 65%,#254976,transparent 63%),#131e39; }
+  .extras .f.flip,.solo { background:#111e35; }
+  .plan { background:#0d192e; }
+  .paid { background:#172d49; border-color:#759ec7; }
+  .price b { color:#ffdaaa; }
+  .end { background:linear-gradient(125deg,#162b48,#26496b); }
 </style>
 </head>
 <body>
