@@ -206,6 +206,35 @@
     .gallery-panel img { width:118px; justify-self:center; }
     .plans { gap:10px; }
   }
+  .hero { background:#091529; }
+  .hero::before { background:linear-gradient(90deg,#071326 4%,#09162bf5 32%,#09162b88 55%,transparent 85%); z-index:-1; }
+  .flight-scene { position:absolute; inset:0; z-index:-2; pointer-events:none; overflow:hidden; background:
+    radial-gradient(circle at 82% 17%,#fff7e5 0 1.4%,#e1eaff55 1.8%,transparent 9%),
+    radial-gradient(ellipse at 86% 48%,#e9a5809e,transparent 35%),
+    repeating-linear-gradient(178deg,transparent 0 7%,#c2bfd21c 7.2%,transparent 10%),
+    linear-gradient(#091630,#213b64 40%,#c78e83 52%,#4b5d85 57%,#263d61 83%,#162844); }
+  .flight-scene::before { content:""; position:absolute; inset:48% -10% -18% 26%; background:
+    radial-gradient(ellipse 23% 21% at 82% 44%,#e4d7e6 0%,#a7b6d26e 50%,transparent 91%),
+    radial-gradient(ellipse 27% 22% at 92% 59%,#c6d1e5 0%,#7f98b862 54%,transparent 94%),
+    radial-gradient(ellipse 25% 19% at 58% 55%,#cfd8e9 0%,#8098be99 43%,transparent 92%),
+    radial-gradient(ellipse 42% 28% at 72% 84%,#c3d4ed 0%,#7392b778 54%,transparent 93%),
+    radial-gradient(ellipse 37% 18% at 98% 91%,#b9cde6 0%,#597aa3 52%,transparent 90%); }
+  .flight-scene i { position:absolute; width:61%; height:38%; right:-9%; top:42%; background:linear-gradient(171deg,#bbc8d9 10%,#8094b3 41%,#203552 66%); clip-path:polygon(2% 12%,7% 4%,10% 6%,10% 20%,99% 64%,100% 100%,74% 83%,9% 30%); }
+  .stage .phone { filter:drop-shadow(0 24px 28px #02091984); }
+  .preview .airports { display:grid; grid-template-columns:auto minmax(0,1fr) auto; }
+  .flight-path { position:relative; height:1px; margin-inline:10px; border-top:1px dashed #7196b9; }
+  .flight-path i { position:absolute; top:0; left:5%; transform:translate(-50%,-55%); color:#ffdaaa; font-style:normal; background:#101f38; padding:0 4px; }
+  .preview:has([value="board"]:checked) .flight-path i { left:50%; }
+  .preview:has([value="land"]:checked) .flight-path i { left:95%; }
+  @media(prefers-reduced-motion:no-preference) { .flight-path i { transition:left .35s ease; } }
+  #sample-status { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 11px; }
+  #sample-status strong { color:#ffdaaa; font-size:25px; }
+  #sample-status span { font-size:15px; }
+  .gallery-panel .screen-link { display:block; width:min(245px,32vw); color:#c9e7ff; font-size:14px; text-align:center; text-underline-offset:4px; }
+  .gallery-panel .screen-link img { width:100%; height:clamp(145px,19vw,210px); object-fit:cover; object-position:50% 15%; margin-bottom:7px; }
+  .gallery-panel .screen-tools img { object-position:50% 39%; }
+  @media(max-width:780px) { .hero::before { background:linear-gradient(100deg,#071326 0%,#09162bee 56%,#09162b82); } }
+  @media(max-width:520px) { .gallery-panel .screen-link { width:min(250px,100%); justify-self:center; } }
 </style>
 </head>
 <body>
@@ -218,6 +247,7 @@
 
     <main id="main">
     <div class="hero">
+      <div class="flight-scene" aria-hidden="true"><i></i></div>
       <div>
         <p class="kicker">Free flight tracker for iPhone</p>
         <h1>Your trip starts<br><em>before takeoff.</em></h1>
@@ -228,18 +258,18 @@
         </div>
     <section class="preview" id="flight-demo" aria-labelledby="preview-title">
       <h2 id="preview-title">Sample trip</h2>
-      <p class="airports"><span><strong>SFO</strong><small>San Francisco</small></span><span aria-hidden="true">✈</span><span><strong>HNL</strong><small>Honolulu</small></span></p>
+      <p class="airports"><span><strong>SFO</strong><small>San Francisco</small></span><span class="flight-path" aria-hidden="true"><i>✈</i></span><span><strong>HNL</strong><small>Honolulu</small></span></p>
       <div class="ticket">
         <fieldset><legend>Choose a flight stage</legend>
           <label><input type="radio" name="stage" value="leave" checked><span>Departing</span></label>
           <label><input type="radio" name="stage" value="board"><span>Boarding</span></label>
           <label><input type="radio" name="stage" value="land"><span>Landed</span></label>
         </fieldset>
-        <p id="sample-status" aria-live="polite">Time to leave for the airport. The drive takes about 35 minutes.</p>
+        <p id="sample-status" aria-live="polite"><strong>35 min</strong> <span>to the airport</span></p>
       </div>
     </section>
       </div>
-      <div class="stage"><div class="skyline" aria-hidden="true"></div><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
+      <div class="stage"><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
     </div>
 
 
@@ -252,15 +282,15 @@
       </div>
       <div class="gallery-panel" id="panel-track">
         <div><h3>From check-in to baggage claim</h3><p>Find flights by number or route and day. Check the drive to the airport and see the plane coming in for your flight.</p><p>Get delay, gate-change and landing alerts, follow your plane on the map or Lock Screen, and check destination weather and baggage claim.</p><p>Ask the travel helper about your trip or explore U.S. airport delays and airline news.</p></div>
-        <img src="/jetpal/flight.webp" width="600" height="1304" loading="lazy" alt="Jetpal flight map and boarding timeline for San Francisco to Honolulu">
+        <a class="screen-link screen-flight" href="/jetpal/flight.webp" aria-label="Open full tracking screenshot"><img src="/jetpal/flight.webp" width="600" height="1304" loading="lazy" alt="Jetpal flight map and boarding timeline for San Francisco to Honolulu"><span aria-hidden="true">View full screenshot ↗</span></a>
       </div>
       <div class="gallery-panel" id="panel-games">
         <div><h3>Play in airplane mode</h3><p>Play Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes or Flight Bingo.</p><p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones without internet.</p></div>
-        <img src="/jetpal/games.webp" width="600" height="1304" loading="lazy" alt="Jetpal’s offline games, including Trivia, Air Hockey and Sudoku">
+        <a class="screen-link screen-games" href="/jetpal/games.webp" aria-label="Open full games screenshot"><img src="/jetpal/games.webp" width="600" height="1304" loading="lazy" alt="Jetpal’s offline games, including Trivia, Air Hockey and Sudoku"><span aria-hidden="true">View full screenshot ↗</span></a>
       </div>
       <div class="gallery-panel" id="panel-tools">
         <div><h3>Pack a travel toolkit</h3><p>Check the world clock, convert currency and units, make a packing list, calculate a tip, or find which side of the plane faces the sunset.</p><p>An optional free account with Apple, Google or email syncs trips to a new phone.</p></div>
-        <img src="/jetpal/toolkit.webp" width="600" height="1304" loading="lazy" alt="Jetpal’s travel toolkit with currency, world clock and packing list shortcuts">
+        <a class="screen-link screen-toolkit" href="/jetpal/toolkit.webp" aria-label="Open full toolkit screenshot"><img src="/jetpal/toolkit.webp" width="600" height="1304" loading="lazy" alt="Jetpal’s travel toolkit with currency, world clock and packing list shortcuts"><span aria-hidden="true">View full screenshot ↗</span></a>
       </div>
     </section>
     <section class="f solo" id="plus">
@@ -290,14 +320,17 @@
   </footer>
 <script>
   const sampleUpdates = {
-    leave: 'Time to leave for the airport. The drive takes about 35 minutes.',
-    board: 'Your flight is boarding at Gate 12.',
-    land: 'You’ve landed. Pick up your bags at Carousel 4.'
+    leave: ['35 min', 'to the airport'],
+    board: ['Gate 12', 'Your flight is boarding'],
+    land: ['Carousel 4', 'Pick up your bags']
   };
   const preview = document.querySelector('.preview fieldset');
   preview.addEventListener('change', (event) => {
     if (event.target.name === 'stage') {
-      document.getElementById('sample-status').textContent = sampleUpdates[event.target.value];
+      const [detail, context] = sampleUpdates[event.target.value];
+      const status = document.getElementById('sample-status');
+      status.querySelector('strong').textContent = detail;
+      status.querySelector('span').textContent = context;
     }
   });
 </script>
