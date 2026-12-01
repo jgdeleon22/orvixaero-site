@@ -52,15 +52,22 @@
   .orbit { position:absolute; z-index:-1; width:115%; height:34%; border-radius:50%; border:2px dashed #fff9d8ba; transform:rotate(-23deg); }
   .phone { padding:6px; border-radius:31px; background:#0b1121; border:1px solid #8591c9; width:min(254px,77%); transform:rotate(8deg); box-shadow:18px 26px 55px #121b6d8c; }
   .phone img,.shot img { border-radius:24px; }
-  .preview { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); align-items:center; gap:24px; margin:clamp(28px,6vw,80px) 0; padding:clamp(18px,4vw,42px); border:1px solid var(--line); border-radius:28px; background:#f0f2ff; }
-  .preview p { margin:0; color:var(--muted); }
-  .ticket { background:white; padding:clamp(14px,3vw,28px); border-radius:18px; box-shadow:0 10px 32px #2434bc15; }
-  fieldset { margin:0; border:0; padding:0; min-inline-size:0; display:flex; flex-wrap:wrap; gap:6px; }
-  legend { font-size:14px; font-weight:700; margin-bottom:8px; }
-  fieldset label { display:inline-flex; gap:5px; align-items:center; min-height:44px; padding:4px 8px; font-size:15px; font-weight:700; border-radius:8px; cursor:pointer; }
-  fieldset label:has(:checked) { background:#e6eaff; color:#182baf; }
-  fieldset input { margin:0; accent-color:var(--blue); }
-  .ticket #sample-status { margin-top:12px; color:var(--ink); font-weight:700; min-height:3em; }
+  .preview { max-width:490px; margin-top:26px; padding-top:19px; border-top:1px solid #ffffff6b; }
+  .preview h2 { font-size:17px; letter-spacing:0; margin:0 0 10px; }
+  .ticket fieldset { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); position:relative; border:0; margin:0; padding:0; min-inline-size:0; }
+  .ticket fieldset::before { content:""; position:absolute; top:12px; left:16.67%; right:16.67%; border-top:2px dashed #ffffff98; }
+  .ticket legend,.ticket input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); }
+  .ticket label { position:relative; display:grid; justify-items:center; gap:6px; min-height:48px; border-radius:8px; cursor:pointer; font-size:clamp(13px,1.5vw,16px); font-weight:700; }
+  .ticket label::before { content:""; width:12px; height:12px; margin-top:7px; border:2px solid #fff; border-radius:50%; background:#283fca; }
+  .ticket label:has(:checked) { color:#fff0a8; }
+  .ticket label:has(:checked)::before { background:#fff0a8; border-color:#fff0a8; box-shadow:0 0 0 4px #fff0a835; }
+  .ticket label:has(:focus-visible) { outline:3px solid #fff0a8; outline-offset:2px; }
+  #sample-status { margin:7px 0 0; padding:11px 14px; min-height:3.8em; background:#101e85; color:white; border-radius:12px; font-size:clamp(17px,2vw,23px); line-height:1.25; font-weight:700; }
+  .tracking { padding:clamp(36px,6vw,76px) 0; }
+  .feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+  .feature-grid article { border:1px solid var(--line); border-top:3px solid #5467ec; border-radius:13px; padding:clamp(14px,2vw,24px); background:white; }
+  .feature-grid h3 { margin:0 0 4px; font-size:21px; }
+  .feature-grid p { color:var(--muted); margin:0; }
   .f { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,4vw,64px); align-items:center; margin-bottom:20px; padding:clamp(22px,5vw,68px); border-radius:28px; background:#e8f4ff; }
   .f.flip { background:#fff0d9; }
   .f.flip .txt { order:2; }
@@ -70,14 +77,15 @@
   .ticks { padding-left:1.15em; }
   .ticks li { margin-block:7px; }
   .ticks li::marker { color:var(--blue); }
-  .extras { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-  .extras .f { grid-template-columns:minmax(0,1fr); align-content:space-between; background:#efebff; }
-  .extras .f.flip { background:#def5ed; }
+  .extras #games { background:radial-gradient(ellipse at 74% 68%,#394cb7,transparent 55%),#141a53; color:white; }
+  .extras #games p { color:#edf0ff; }
+  .extras .f.flip { background:#eaf6ef; }
   .extras .f.flip .txt { order:0; }
+  .extras .f.flip .shot { width:min(172px,100%); }
   .solo { display:block; background:#f1f2fa; }
   .plans { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:15px; }
   .plan { min-width:0; padding:clamp(16px,3vw,30px); background:white; border:1px solid var(--line); border-radius:18px; }
-  .paid { border:2px solid #7284ee; }
+  .paid { border:2px solid #7284ee; background:#f8f9ff; }
   .price { display:flex; flex-wrap:wrap; gap:8px 18px; }
   .price b { color:#2336b5; }
   .plus .fine { margin:16px 0 0; max-width:74ch; font-size:14px; }
@@ -87,6 +95,8 @@
   footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
   @media(prefers-reduced-motion:no-preference) { .phone { animation:lift .65s ease-out both; } @keyframes lift { from { transform:translateY(12px) rotate(5deg); opacity:.7; } to { transform:translateY(0) rotate(8deg); opacity:1; } } }
   @media(max-width:690px) { header { min-height:62px; } .brand { font-size:24px; } .brand img { width:34px; } nav { font-size:14px; } .hero,.preview,.f,.extras,.plans { grid-template-columns:minmax(0,1fr); } .hero { border-radius:24px; gap:24px; } h1 br { display:none; } .stage { min-height:0; padding-block:12px; } .phone { width:min(198px,65%); } .extras { gap:0; } .f.flip .txt { order:0; } }
+  @media(max-width:780px) { .hero { grid-template-columns:minmax(0,1fr); gap:24px; } .stage { min-height:0; padding-block:18px; } .phone { width:min(210px,65%); } .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:470px) { .feature-grid { grid-template-columns:minmax(0,1fr); } }
 </style>
 </head>
 <body>
@@ -105,50 +115,35 @@
         <p class="lede">See when to leave, get gate and delay alerts, and find your bag carousel after landing. Once you’re in the air, play offline games.</p>
         <div class="cta">
           <a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download on the App Store"></a>
-          <a class="tour" href="#tracking">See how it works <span aria-hidden="true">↓</span></a>
+          <a class="tour" href="#flight-demo">Try the flight preview <span aria-hidden="true">↓</span></a>
         </div>
-      </div>
-      <div class="stage"><span class="orbit" aria-hidden="true"></span><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
-    </div>
-
-    <section class="preview" id="tracking" aria-labelledby="preview-title">
-      <div><h2 id="preview-title">See what’s next.</h2><p>Try a sample flight day.</p></div>
+    <section class="preview" id="flight-demo" aria-labelledby="preview-title">
+      <h2 id="preview-title">Sample flight</h2>
       <div class="ticket">
-        <fieldset><legend>Flight stage</legend>
-          <label><input type="radio" name="stage" value="leave" checked> Departing</label>
-          <label><input type="radio" name="stage" value="board"> Boarding</label>
-          <label><input type="radio" name="stage" value="land"> Landed</label>
+        <fieldset><legend>Choose a flight stage</legend>
+          <label><input type="radio" name="stage" value="leave" checked><span>Departing</span></label>
+          <label><input type="radio" name="stage" value="board"><span>Boarding</span></label>
+          <label><input type="radio" name="stage" value="land"><span>Landed</span></label>
         </fieldset>
         <p id="sample-status" aria-live="polite">Time to leave for the airport. The drive takes about 35 minutes.</p>
       </div>
     </section>
-    <section class="f">
-      <div class="txt">
-        <h2>Get ready to fly</h2>
-        <p>Type the flight number, or pick it from a route and a day. Jetpal keeps an eye on it from then on.</p>
-        <ul class="ticks">
-          <li>Alerts when it's delayed, the gate changes or it lands</li>
-          <li>See the plane coming in to your flight</li>
-          <li>Your flight on the Lock Screen with Live Activities</li>
-        </ul>
       </div>
-      <div class="shot"><img src="/jetpal/find.webp" alt="Finding a flight by number or route" width="600" height="1304" loading="lazy"></div>
-    </section>
+      <div class="stage"><span class="orbit" aria-hidden="true"></span><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
+    </div>
 
-    <section class="f flip" id="in-flight">
-      <div class="txt">
-        <h2>Know what's waiting when you land</h2>
-        <p>Watch your plane on the map while you fly, see the weather where you're going, and get the drive time from home to the airport.</p>
-        <ul class="ticks">
-          <li>Live map of your plane</li>
-          <li>Weather at your destination</li>
-          <li>Ask the travel helper about your trip</li>
-          <li>Explore U.S. airport delays and airline news</li>
-        </ul>
+
+    <section class="tracking" id="tracking" aria-labelledby="tracking-title">
+      <h2 id="tracking-title">Your flight day, covered.</h2>
+      <div class="feature-grid">
+        <article><h3>Find your flight</h3><p>Add a flight by number or choose a route and day. See the drive time to the airport.</p></article>
+        <article><h3>Get flight alerts</h3><p>Get delay, gate-change and landing alerts. See the plane coming in to your flight.</p></article>
+        <article><h3>Follow your plane</h3><p>See your plane on the live map or keep the flight on your Lock Screen with Live Activities.</p></article>
+        <article><h3>Plan for arrival</h3><p>Check destination weather and see where to pick up your bags.</p></article>
+        <article><h3>Ask about your trip</h3><p>Use the travel helper when you have a question about your trip.</p></article>
+        <article><h3>Explore airports</h3><p>See U.S. airport delays and airline news.</p></article>
       </div>
-      <div class="shot"><img src="/jetpal/weather.webp" alt="Destination weather and the plane on the map" width="600" height="1304" loading="lazy"></div>
     </section>
-
     <div class="extras">
     <section class="f" id="games">
       <div class="txt">
