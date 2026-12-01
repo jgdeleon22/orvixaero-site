@@ -208,18 +208,7 @@
   }
   .hero { background:#091529; }
   .hero::before { background:linear-gradient(90deg,#071326 4%,#09162bf5 32%,#09162b88 55%,transparent 85%); z-index:-1; }
-  .flight-scene { position:absolute; inset:0; z-index:-2; pointer-events:none; overflow:hidden; background:
-    radial-gradient(circle at 82% 17%,#fff7e5 0 1.4%,#e1eaff55 1.8%,transparent 9%),
-    radial-gradient(ellipse at 86% 48%,#e9a5809e,transparent 35%),
-    repeating-linear-gradient(178deg,transparent 0 7%,#c2bfd21c 7.2%,transparent 10%),
-    linear-gradient(#091630,#213b64 40%,#c78e83 52%,#4b5d85 57%,#263d61 83%,#162844); }
-  .flight-scene::before { content:""; position:absolute; inset:48% -10% -18% 26%; background:
-    radial-gradient(ellipse 23% 21% at 82% 44%,#e4d7e6 0%,#a7b6d26e 50%,transparent 91%),
-    radial-gradient(ellipse 27% 22% at 92% 59%,#c6d1e5 0%,#7f98b862 54%,transparent 94%),
-    radial-gradient(ellipse 25% 19% at 58% 55%,#cfd8e9 0%,#8098be99 43%,transparent 92%),
-    radial-gradient(ellipse 42% 28% at 72% 84%,#c3d4ed 0%,#7392b778 54%,transparent 93%),
-    radial-gradient(ellipse 37% 18% at 98% 91%,#b9cde6 0%,#597aa3 52%,transparent 90%); }
-  .flight-scene i { position:absolute; width:61%; height:38%; right:-9%; top:42%; background:linear-gradient(171deg,#bbc8d9 10%,#8094b3 41%,#203552 66%); clip-path:polygon(2% 12%,7% 4%,10% 6%,10% 20%,99% 64%,100% 100%,74% 83%,9% 30%); }
+  .flight-scene { position:absolute; inset:0; z-index:-2; pointer-events:none; background:#091529 url('/jetpal/jetpal-wing.jpg') right center / cover no-repeat; }
   .stage .phone { filter:drop-shadow(0 24px 28px #02091984); }
   .preview .airports { display:grid; grid-template-columns:auto minmax(0,1fr) auto; }
   .flight-path { position:relative; height:1px; margin-inline:10px; border-top:1px dashed #7196b9; }
@@ -233,7 +222,7 @@
   .gallery-panel .screen-link { display:block; width:min(245px,32vw); color:#c9e7ff; font-size:14px; text-align:center; text-underline-offset:4px; }
   .gallery-panel .screen-link img { width:100%; height:clamp(145px,19vw,210px); object-fit:cover; object-position:50% 15%; margin-bottom:7px; }
   .gallery-panel .screen-tools img { object-position:50% 39%; }
-  @media(max-width:780px) { .hero::before { background:linear-gradient(100deg,#071326 0%,#09162bee 56%,#09162b82); } }
+  @media(max-width:780px) { .hero::before { background:linear-gradient(90deg,#071326f2 0%,#09162bab 71%,#09162b44); } .flight-scene { background-position:83% center; } }
   @media(max-width:520px) { .gallery-panel .screen-link { width:min(250px,100%); justify-self:center; } }
 </style>
 </head>
@@ -247,7 +236,7 @@
 
     <main id="main">
     <div class="hero">
-      <div class="flight-scene" aria-hidden="true"><i></i></div>
+      <div class="flight-scene" aria-hidden="true"></div>
       <div>
         <p class="kicker">Free flight tracker for iPhone</p>
         <h1>Your trip starts<br><em>before takeoff.</em></h1>
