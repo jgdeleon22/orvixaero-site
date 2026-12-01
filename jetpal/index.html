@@ -224,11 +224,11 @@
   .gallery-panel .screen-tools img { object-position:50% 39%; }
   @media(max-width:780px) { .hero::before { background:linear-gradient(90deg,#071326f2 0%,#09162bab 71%,#09162b44); } .flight-scene { background-position:83% center; } }
   @media(max-width:520px) { .gallery-panel .screen-link { width:min(250px,100%); justify-self:center; } }
-  .travel-visual { position:relative; width:clamp(270px,38vw,500px); max-width:100%; min-width:0; }
-  .travel-photo { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:16px; }
-  .gallery-panel .travel-visual .screen-link { position:absolute; bottom:10px; right:10px; width:min(30%,128px); padding:5px; background:#091529; border:1px solid #526c8e; border-radius:12px; font-size:12px; }
-  .gallery-panel .travel-visual .screen-link img { height:auto; aspect-ratio:1; border-radius:8px; }
-  @media(max-width:520px) { .travel-visual { width:100%; } }
+  .gallery-panel:has(.travel-visual) { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); }
+  .travel-visual { min-width:0; }
+  .gallery-panel .travel-photo { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:14px; }
+  .app-preview-link { display:inline-flex; align-items:center; min-height:44px; color:#bde4ff; font-size:15px; font-weight:700; text-underline-offset:4px; }
+  @media(max-width:660px) { .gallery-panel:has(.travel-visual) { grid-template-columns:minmax(0,1fr); } .travel-visual { grid-row:1; } }
 </style>
 </head>
 <body>
@@ -275,12 +275,12 @@
         <button type="button" id="tab-tools" role="tab" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Travel Tools</button>
       </div>
       <div class="gallery-panel" id="panel-track">
-        <div><h3>From check-in to baggage claim</h3><p>Find flights by number or route and day. Check the drive to the airport and see the plane coming in for your flight.</p><p>Get delay, gate-change and landing alerts, follow your plane on the map or Lock Screen, and check destination weather and baggage claim.</p><p>Ask the travel helper about your trip or explore U.S. airport delays and airline news.</p></div>
-        <div class="travel-visual"><img class="travel-photo" src="/jetpal/jetpal-terminal.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="Business travelers checking a phone while walking through an airport terminal"><a class="screen-link screen-flight" href="/jetpal/flight.webp" aria-label="Open full tracking screenshot"><img src="/jetpal/flight.webp" width="600" height="1304" loading="lazy" alt="Jetpal flight map and boarding timeline for San Francisco to Honolulu"><span aria-hidden="true">View full screenshot ↗</span></a></div>
+        <div><h3>From check-in to baggage claim</h3><p>Find flights by number or route and day. Check the drive to the airport and see the plane coming in for your flight.</p><p>Get delay, gate-change and landing alerts, follow your plane on the map or Lock Screen, and check destination weather and baggage claim.</p><p>Ask the travel helper about your trip or explore U.S. airport delays and airline news.</p><a class="app-preview-link" href="/jetpal/flight.webp">View full app screenshot ↗</a></div>
+        <div class="travel-visual"><img class="travel-photo" src="/jetpal/jetpal-terminal.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="Business travelers checking a phone while walking through an airport terminal"></div>
       </div>
       <div class="gallery-panel" id="panel-games">
-        <div><h3>Play in airplane mode</h3><p>Play Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes or Flight Bingo.</p><p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones without internet.</p></div>
-        <div class="travel-visual"><img class="travel-photo" src="/jetpal/jetpal-cabin.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="A passenger playing on his phone in a three-seat economy row beside a sunset window"><a class="screen-link screen-games" href="/jetpal/games.webp" aria-label="Open full games screenshot"><img src="/jetpal/games.webp" width="600" height="1304" loading="lazy" alt="Jetpal’s offline games, including Trivia, Air Hockey and Sudoku"><span aria-hidden="true">View full screenshot ↗</span></a></div>
+        <div><h3>Play in airplane mode</h3><p>Play Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes or Flight Bingo.</p><p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones without internet.</p><a class="app-preview-link" href="/jetpal/games.webp">View full app screenshot ↗</a></div>
+        <div class="travel-visual"><img class="travel-photo" src="/jetpal/jetpal-cabin.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="A passenger playing on his phone in a three-seat economy row beside a sunset window"></div>
       </div>
       <div class="gallery-panel" id="panel-tools">
         <div><h3>Pack a travel toolkit</h3><p>Check the world clock, convert currency and units, make a packing list, calculate a tip, or find which side of the plane faces the sunset.</p><p>An optional free account with Apple, Google or email syncs trips to a new phone.</p></div>
