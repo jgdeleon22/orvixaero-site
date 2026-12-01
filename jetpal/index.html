@@ -179,6 +179,33 @@
   .paid { background:#172d49; border-color:#759ec7; }
   .price b { color:#ffdaaa; }
   .end { background:linear-gradient(125deg,#162b48,#26496b); }
+  .hero { min-height:0; padding:clamp(20px,3.6vw,52px); }
+  .hero h1 { font-size:clamp(40px,5.8vw,84px); margin-bottom:14px; }
+  .hero .cta { margin-top:16px; }
+  .preview { margin-top:16px; }
+  .stage .phone { width:min(205px,65%); }
+  .gallery { padding:clamp(28px,4vw,52px) 0; }
+  .gallery h2,.plus h2 { font-family:Georgia,serif; font-weight:400; }
+  .gallery-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .gallery-tabs button { min-height:44px; padding:7px 12px; border:1px solid var(--line); border-radius:10px; background:#132541; color:var(--ink); font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+  .gallery-tabs button[aria-selected="true"] { background:#a9e1ff; color:#102541; border-color:#a9e1ff; }
+  .gallery-tabs button:focus-visible { outline:3px solid #ffdaaa; outline-offset:3px; }
+  .gallery-panel { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:clamp(14px,4vw,48px); padding:clamp(16px,3vw,34px); margin-bottom:10px; border-radius:22px; border:1px solid var(--line); background:linear-gradient(145deg,#14243e,#1b3657); }
+  .gallery [hidden] { display:none; }
+  .gallery-panel h3 { margin-bottom:8px; font-size:clamp(21px,3vw,34px); line-height:1.1; }
+  .gallery-panel p { margin:0 0 8px; max-width:60ch; color:var(--muted); }
+  .gallery-panel img { width:clamp(118px,17vw,155px); border-radius:16px; box-shadow:0 10px 28px #050b1680; }
+  .solo { padding:clamp(18px,3.4vw,44px); }
+  .solo .cta { margin-top:16px; }
+  @media(max-width:780px) {
+    .hero { grid-template-columns:minmax(0,1fr); }
+    .hero .stage { display:none; }
+  }
+  @media(max-width:520px) {
+    .gallery-panel { grid-template-columns:minmax(0,1fr); }
+    .gallery-panel img { width:118px; justify-self:center; }
+    .plans { gap:10px; }
+  }
 </style>
 </head>
 <body>
@@ -186,7 +213,7 @@
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a class="brand" href="/jetpal/"><img src="/jetpal/icon.png" alt="" width="44" height="44">Jetpal</a>
-      <nav aria-label="Jetpal"><a href="#tracking">Tracking</a><a href="#games">Games</a><a href="#plus">Plus</a></nav>
+      <nav aria-label="Jetpal"><a href="#explore">Explore</a><a href="#plus">Free vs. Plus</a></nav>
     </header>
 
     <main id="main">
@@ -216,39 +243,29 @@
     </div>
 
 
-    <section class="tracking" id="tracking" aria-labelledby="tracking-title">
-      <h2 id="tracking-title">From check-in to baggage claim.</h2>
-      <div class="feature-grid">
-        <article><h3>Before you leave</h3><p>Find a flight by number or route and day, check the drive time, and see the plane coming in to your flight.</p><img src="/jetpal/find.webp" width="600" height="1304" loading="lazy" alt="Jetpal flight search for San Francisco to Honolulu"></article>
-        <article><h3>At the airport and in the air</h3><p>Get delay, gate-change and landing alerts. Follow your plane on the map or from your Lock Screen with Live Activities.</p><img src="/jetpal/flight.webp" width="600" height="1304" loading="lazy" alt="Jetpal flight map and boarding timeline"></article>
-        <article><h3>When you land</h3><p>Check destination weather, find your bag carousel, and ask the travel helper about your trip.</p><img src="/jetpal/weather.webp" width="600" height="1304" loading="lazy" alt="Jetpal arrival weather forecast for Honolulu"></article>
+    <section class="gallery" id="explore" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore Jetpal</h2>
+      <div class="gallery-tabs" role="tablist" aria-label="Jetpal features" hidden>
+        <button type="button" id="tab-track" role="tab" aria-controls="panel-track" aria-selected="true">Tracking</button>
+        <button type="button" id="tab-games" role="tab" aria-controls="panel-games" aria-selected="false" tabindex="-1">Offline Games</button>
+        <button type="button" id="tab-tools" role="tab" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Travel Tools</button>
       </div>
-      <p class="explore"><strong>Still planning?</strong> Explore U.S. airport delays and airline news in Jetpal.</p>
-    </section>
-    <div class="extras">
-    <section class="f" id="games">
-      <div class="txt">
-        <h2>Something to play at 35,000 feet</h2>
-        <p>Everything plays offline: Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes and Flight Bingo.</p>
-        <p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones side by side without internet.</p>
+      <div class="gallery-panel" id="panel-track">
+        <div><h3>From check-in to baggage claim</h3><p>Find flights by number or route and day. Check the drive to the airport and see the plane coming in for your flight.</p><p>Get delay, gate-change and landing alerts, follow your plane on the map or Lock Screen, and check destination weather and baggage claim.</p><p>Ask the travel helper about your trip or explore U.S. airport delays and airline news.</p></div>
+        <img src="/jetpal/flight.webp" width="600" height="1304" loading="lazy" alt="Jetpal flight map and boarding timeline for San Francisco to Honolulu">
       </div>
-      <div class="shot"><img src="/jetpal/games.webp" alt="Jetpal's offline games" width="600" height="1304" loading="lazy"></div>
-    </section>
-
-    <section class="f flip">
-      <div class="txt">
-        <h2>Pack a travel toolkit</h2>
-        <p>World clock, currency converter, packing lists, which side of the plane sees the sunset, a tip calculator and a unit converter.</p>
-        <p>Make a free account with Apple, Google or email if you like, and your trips sync to your new phone.</p>
+      <div class="gallery-panel" id="panel-games">
+        <div><h3>Play in airplane mode</h3><p>Play Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes or Flight Bingo.</p><p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones without internet.</p></div>
+        <img src="/jetpal/games.webp" width="600" height="1304" loading="lazy" alt="Jetpal’s offline games, including Trivia, Air Hockey and Sudoku">
       </div>
-      <div class="shot"><img src="/jetpal/toolkit.webp" alt="Jetpal's travel toolkit" width="600" height="1304" loading="lazy"></div>
+      <div class="gallery-panel" id="panel-tools">
+        <div><h3>Pack a travel toolkit</h3><p>Check the world clock, convert currency and units, make a packing list, calculate a tip, or find which side of the plane faces the sunset.</p><p>An optional free account with Apple, Google or email syncs trips to a new phone.</p></div>
+        <img src="/jetpal/toolkit.webp" width="600" height="1304" loading="lazy" alt="Jetpal’s travel toolkit with currency, world clock and packing list shortcuts">
+      </div>
     </section>
-
-    </div>
     <section class="f solo" id="plus">
       <div class="txt plus">
-        <h2>Jetpal Plus</h2>
-        <p>Start free or upgrade for more room to plan.</p>
+        <h2>Free vs. Plus</h2>
         <div class="plans"><section class="plan"><h3>Free</h3><p>Track up to 5 upcoming trips with ads. Watch a short ad to add one more trip.</p><p>3 travel helper questions a day.</p></section><section class="plan paid"><h3>Jetpal Plus</h3>        <div class="price"><span><b>$14.99</b> a year, with a 1-week free trial</span><span><b>$1.99</b> a month</span></div><ul class="ticks">
           <li>No ads, including the games</li>
           <li>Unlimited trips</li>
@@ -261,15 +278,11 @@
 
         </section></div>
         <p class="fine">Prices in U.S. dollars; they may differ in other countries. The subscription renews automatically unless it's turned off at least 24 hours before the end of the period. Manage or cancel it in your Apple ID settings.</p>
+        <div class="cta"><a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download on the App Store"></a></div>
       </div>
     </section>
 
-    <div class="end">
-      <h2>Bring Jetpal on your next trip.</h2>
-      <div class="cta">
-        <a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download on the App Store"></a>
-      </div>
-    </div>
+
     </main>
   </div>
   <footer>
@@ -287,6 +300,38 @@
       document.getElementById('sample-status').textContent = sampleUpdates[event.target.value];
     }
   });
+</script>
+<script>
+  (() => {
+    const tablist = document.querySelector('.gallery-tabs');
+    const tabs = [...tablist.querySelectorAll('button')];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    panels.forEach((panel, index) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[index].id);
+      panel.tabIndex = 0;
+    });
+    function activate(index) {
+      tabs.forEach((tab, position) => {
+        const selected = index === position;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].hidden = !selected;
+      });
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', event => {
+        const positions = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
+        if (!Object.hasOwn(positions, event.key)) return;
+        event.preventDefault();
+        activate(positions[event.key]);
+        tabs[positions[event.key]].focus();
+      });
+    });
+    activate(0);
+    tablist.hidden = false;
+  })();
 </script>
 <script>try{var m=new URLSearchParams(location.search).get("me");if(m==="1")localStorage.setItem("orvix.me","1");if(m==="0")localStorage.removeItem("orvix.me");if(!localStorage.getItem("orvix.me")&&!/^(localhost|127\.)/.test(location.hostname)){var q=new URLSearchParams(location.search);fetch("https://uxnjglagrrprnsliyaed.supabase.co/functions/v1/site-hit",{method:"POST",keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,utm:{source:q.get("utm_source")||"",medium:q.get("utm_medium")||"",campaign:q.get("utm_campaign")||""}})}).catch(function(){})}}catch(e){}</script>
 </body>
