@@ -15,8 +15,12 @@
 <meta property="og:url" content="https://orvixaero.com/jetpal/">
 <meta property="og:title" content="Jetpal: Flight Tracker">
 <meta property="og:description" content="Your flight in plain words, plus games for the flight. Free on the App Store.">
-<meta property="og:image" content="https://orvixaero.com/jetpal/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://orvixaero.com/jetpal/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jetpal: your flight, in plain words">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://orvixaero.com/jetpal/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -229,6 +233,38 @@
   .gallery-panel .travel-photo { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:14px; }
   .app-preview-link { display:inline-flex; align-items:center; min-height:44px; color:#bde4ff; font-size:15px; font-weight:700; text-underline-offset:4px; }
   @media(max-width:660px) { .gallery-panel:has(.travel-visual) { grid-template-columns:minmax(0,1fr); } .travel-visual { grid-row:1; } }
+
+  /* Dec 1 review: real app screens, mobile hero phone, free plan list, FAQ */
+  .screens { display:flex; justify-content:center; align-items:flex-start; gap:clamp(10px,2vw,22px); min-width:0; }
+  .ph { margin:0; width:clamp(130px,15vw,190px); padding:5px; border-radius:26px; background:#0b1121; border:1px solid #6f8fb3; box-shadow:0 18px 40px #02091980; }
+  .ph img { border-radius:21px; width:100%; }
+  .screens .ph-2 { margin-top:34px; }
+  .gallery-panel:has(.screens) { grid-template-columns:minmax(0,1fr) auto; }
+  .combo { position:relative; padding-bottom:18px; }
+  .combo .ph-float { position:absolute; right:-6px; bottom:0; width:clamp(104px,12vw,150px); z-index:1; transform:rotate(4deg); }
+  .combo .travel-photo { width:88%; }
+  .plan .price b { font-size:24px; }
+  .plan .small { margin:10px 0 0; font-size:15px; color:var(--muted); }
+  .plan:not(.paid) .ticks li::marker { color:#9ad8ff; }
+  .faq { padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,64px); max-width:860px; }
+  .faq h2 { font-family:Georgia,serif; font-weight:400; }
+  .faq details { border:1px solid var(--line); border-radius:14px; background:#0d192e; margin-bottom:10px; }
+  .faq summary { cursor:pointer; padding:16px 18px; font-weight:700; list-style-position:inside; min-height:44px; }
+  .faq summary:focus-visible { outline:3px solid #ffdaaa; outline-offset:2px; border-radius:14px; }
+  .faq details p { margin:0; padding:0 18px 16px; color:var(--muted); }
+  .faq a { color:#a9e1ff; }
+  @media(max-width:780px) {
+    .hero .stage { display:grid; padding:6px 0 0; }
+    .hero .stage .phone { width:min(200px,58%); transform:rotate(-4deg); }
+  }
+  @media(max-width:660px) {
+    .gallery-panel:has(.screens) { grid-template-columns:minmax(0,1fr); }
+    .screens { order:-1; }
+    .ph { width:min(150px,42vw); }
+    .combo .ph-float { width:min(120px,32vw); right:0; }
+    .combo .travel-photo { width:100%; }
+    .combo { padding-bottom:40px; }
+  }
 </style>
 </head>
 <body>
@@ -275,22 +311,22 @@
         <button type="button" id="tab-tools" role="tab" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Travel Tools</button>
       </div>
       <div class="gallery-panel" id="panel-track">
-        <div><h3>From check-in to baggage claim</h3><p>Find flights by number or route and day. Check the drive to the airport and see the plane coming in for your flight.</p><p>Get delay, gate-change and landing alerts, follow your plane on the map or Lock Screen, and check destination weather and baggage claim.</p><p>Ask the travel helper about your trip or explore U.S. airport delays and airline news.</p><a class="app-preview-link" href="/jetpal/flight.webp">View full app screenshot ↗</a></div>
-        <div class="travel-visual"><img class="travel-photo" src="/jetpal/jetpal-terminal.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="Business travelers checking a phone while walking through an airport terminal"></div>
+        <div><h3>From check-in to baggage claim</h3><p>Find flights by number or route and day. Check the drive to the airport and see the plane coming in for your flight.</p><p>Get delay, gate-change and landing alerts, follow your plane on the map or Lock Screen, and check destination weather and baggage claim.</p><p>Ask the travel helper about your trip or explore U.S. airport delays and airline news.</p></div>
+        <div class="screens"><figure class="ph"><img src="/jetpal/find.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Finding a flight in Jetpal by route and day"></figure><figure class="ph ph-2"><img src="/jetpal/weather.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal showing the weather and the plane at both airports"></figure></div>
       </div>
       <div class="gallery-panel" id="panel-games">
-        <div><h3>Play in airplane mode</h3><p>Play Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes or Flight Bingo.</p><p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones without internet.</p><a class="app-preview-link" href="/jetpal/games.webp">View full app screenshot ↗</a></div>
-        <div class="travel-visual"><img class="travel-photo" src="/jetpal/jetpal-cabin.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="A passenger playing on his phone in a three-seat economy row beside a sunset window"></div>
+        <div><h3>Play in airplane mode</h3><p>Play Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes or Flight Bingo.</p><p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones without internet.</p></div>
+        <div class="travel-visual combo"><figure class="ph ph-float"><img src="/jetpal/games.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal's offline games: Trivia, Air Hockey, Sea Battle, Sudoku and more"></figure><img class="travel-photo" src="/jetpal/jetpal-cabin.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="A passenger playing on his phone in a three-seat economy row beside a sunset window"></div>
       </div>
       <div class="gallery-panel" id="panel-tools">
         <div><h3>Pack a travel toolkit</h3><p>Check the world clock, convert currency and units, make a packing list, calculate a tip, or find which side of the plane faces the sunset.</p><p>An optional free account with Apple, Google or email syncs trips to a new phone.</p></div>
-        <a class="screen-link screen-toolkit" href="/jetpal/toolkit.webp" aria-label="Open full toolkit screenshot"><img src="/jetpal/toolkit.webp" width="600" height="1304" loading="lazy" alt="Jetpal’s travel toolkit with currency, world clock and packing list shortcuts"><span aria-hidden="true">View full screenshot ↗</span></a>
+        <div class="screens one"><figure class="ph"><img src="/jetpal/toolkit.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal’s travel toolkit with currency, world clock and packing list shortcuts"></figure></div>
       </div>
     </section>
     <section class="f solo" id="plus">
       <div class="txt plus">
         <h2>Free vs. Plus</h2>
-        <div class="plans"><section class="plan"><h3>Free</h3><p>Track up to 5 upcoming trips with ads. Watch a short ad to add one more trip.</p><p>3 travel helper questions a day.</p></section><section class="plan paid"><h3>Jetpal Plus</h3>        <div class="price"><span><b>$14.99</b> a year, with a 1-week free trial</span><span><b>$1.99</b> a month</span></div><ul class="ticks">
+        <div class="plans"><section class="plan"><h3>Free</h3><div class="price"><span><b>$0</b> forever</span></div><ul class="ticks"><li>Up to 5 upcoming trips (watch a short ad to add one more)</li><li>Delay, gate-change and landing alerts</li><li>Live map and Lock Screen updates</li><li>The plane coming in to your flight</li><li>Offline games and the travel toolkit</li><li>3 travel helper questions a day</li></ul><p class="small">Free Jetpal shows a few ads.</p></section><section class="plan paid"><h3>Jetpal Plus</h3>        <div class="price"><span><b>$14.99</b> a year, with a 1-week free trial</span><span><b>$1.99</b> a month</span></div><ul class="ticks">
           <li>No ads, including the games</li>
           <li>Unlimited trips</li>
           <li>Early warning when the plane coming in to your flight is late</li>
@@ -306,6 +342,14 @@
       </div>
     </section>
 
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <details><summary>Is Jetpal free?</summary><p>Yes. Jetpal is free to download and use with a few ads and up to 5 upcoming trips. Jetpal Plus is optional and removes the ads, unlocks unlimited trips and adds extra alerts and games.</p></details>
+      <details><summary>Does it work without Wi-Fi on the plane?</summary><p>The games and the travel toolkit work fully offline. Flight status, alerts and the live map need a connection, so they update again once you're back online.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. An account is optional. If you make one with Apple, Google or email, your trips, lists and game stats move with you to a new phone.</p></details>
+      <details><summary>Are my trips private?</summary><p>Yes. Jetpal doesn't track you across other apps or websites, and your trips are only yours. See the <a href="/privacy.html#flyday">privacy policy</a> for the details.</p></details>
+      <details><summary>How do I cancel Jetpal Plus?</summary><p>Plus is billed through your Apple ID. Turn it off in your iPhone's Settings under your name, then Subscriptions, at least 24 hours before it renews.</p></details>
+    </section>
 
     </main>
   </div>
