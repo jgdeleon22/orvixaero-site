@@ -23,385 +23,326 @@
 <meta name="twitter:image" content="https://orvixaero.com/jetpal/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Jetpal: Flight Tracker","operatingSystem":"iOS","applicationCategory":"TravelApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://apps.apple.com/app/jetpal-flight-tracker/id6840188524","publisher":{"@type":"Organization","name":"Orvix Studios LLC"}}</script>
 <style>
-  :root { color-scheme:light; --paper:#fffdf7; --ink:#111637; --muted:#434967; --blue:#233bcf; --line:#d9dcf0; font-family:Barlow,system-ui,sans-serif; }
+  :root {
+    color-scheme:dark;
+    --night:#080f22; --deep:#0b1630; --panel:#102140; --line:#2c4466;
+    --ink:#f1f6ff; --muted:#b4c4da; --sky:#a9e1ff; --peach:#ffdaaa; --blue:#3b82f6;
+    --serif:Georgia,"Times New Roman",serif;
+    font-family:Barlow,system-ui,sans-serif;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--paper); color:var(--ink); font-size:18px; line-height:1.5; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  body { margin:0; background:var(--night); color:var(--ink); font-size:18px; line-height:1.55; }
   a { color:inherit; }
-  a:focus-visible,input:focus-visible { outline:3px solid #ec801d; outline-offset:4px; }
+  a:focus-visible,summary:focus-visible,label:has(:focus-visible) { outline:3px solid var(--peach); outline-offset:3px; border-radius:6px; }
   img { display:block; max-width:100%; height:auto; }
-  .wrap { width:min(1440px,100%); margin:auto; padding-inline:clamp(14px,3vw,42px); }
-  .skip { position:absolute; z-index:3; left:16px; top:12px; padding:8px 14px; background:white; transform:translateY(-160%); }
-  .skip:focus { transform:none; }
-  header { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  header a { text-decoration:none; font-weight:700; }
-  header a:hover,.tour:hover { text-decoration:underline; }
-  .brand { display:flex; align-items:center; gap:10px; font-size:29px; letter-spacing:-.045em; }
-  .brand img { border-radius:11px; }
-  nav { display:flex; gap:clamp(12px,3vw,34px); font-size:16px; }
-  .hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:center; isolation:isolate; position:relative; overflow:hidden; min-height:585px; padding:clamp(26px,5vw,76px); border-radius:36px; background:linear-gradient(128deg,#2434bc,#243fd4 65%,#405fff); color:white; }
   h1,h2,h3,p { margin-top:0; }
-  h1 { font-size:clamp(46px,7vw,105px); line-height:.92; letter-spacing:-.068em; margin-bottom:22px; }
-  h1 em { color:#fff0a8; font-style:normal; }
-  h2 { font-size:clamp(33px,4.1vw,62px); line-height:1; letter-spacing:-.055em; margin-bottom:16px; text-wrap:balance; }
-  .kicker { font-size:14px; font-weight:700; letter-spacing:.10em; text-transform:uppercase; }
-  .lede { max-width:30em; color:#f2f3ff; font-size:clamp(18px,2vw,22px); }
-  .cta { display:flex; flex-wrap:wrap; gap:18px; align-items:center; margin-top:27px; }
-  .store img { width:156px; height:52px; }
-  .tour { font-weight:700; font-size:16px; text-underline-offset:5px; }
-  .stage { display:grid; min-width:0; place-items:center; position:relative; min-height:430px; isolation:isolate; }
-  .stage::before { content:""; position:absolute; z-index:-2; width:min(100%,440px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 25%,#fff4ba,#ffbd65 74%); }
-  .orbit { position:absolute; z-index:-1; width:115%; height:34%; border-radius:50%; border:2px dashed #fff9d8ba; transform:rotate(-23deg); }
-  .phone { padding:6px; border-radius:31px; background:#0b1121; border:1px solid #8591c9; width:min(254px,77%); transform:rotate(8deg); box-shadow:18px 26px 55px #121b6d8c; }
-  .phone img,.shot img { border-radius:24px; }
-  .preview { max-width:490px; margin-top:26px; padding-top:19px; border-top:1px solid #ffffff6b; }
-  .preview h2 { font-size:17px; letter-spacing:0; margin:0 0 10px; }
-  .ticket fieldset { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); position:relative; border:0; margin:0; padding:0; min-inline-size:0; }
-  .ticket fieldset::before { content:""; position:absolute; top:12px; left:16.67%; right:16.67%; border-top:2px dashed #ffffff98; }
-  .ticket legend,.ticket input { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); }
-  .ticket label { position:relative; display:grid; justify-items:center; gap:6px; min-height:48px; border-radius:8px; cursor:pointer; font-size:clamp(13px,1.5vw,16px); font-weight:700; }
-  .ticket label::before { content:""; width:12px; height:12px; margin-top:7px; border:2px solid #fff; border-radius:50%; background:#283fca; }
-  .ticket label:has(:checked) { color:#fff0a8; }
-  .ticket label:has(:checked)::before { background:#fff0a8; border-color:#fff0a8; box-shadow:0 0 0 4px #fff0a835; }
-  .ticket label:has(:focus-visible) { outline:3px solid #fff0a8; outline-offset:2px; }
-  #sample-status { margin:7px 0 0; padding:11px 14px; min-height:3.8em; background:#101e85; color:white; border-radius:12px; font-size:clamp(17px,2vw,23px); line-height:1.25; font-weight:700; }
-  .tracking { padding:clamp(36px,6vw,76px) 0; }
-  .feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
-  .feature-grid article { border:1px solid var(--line); border-top:3px solid #5467ec; border-radius:13px; padding:clamp(14px,2vw,24px); background:white; }
-  .feature-grid h3 { margin:0 0 4px; font-size:21px; }
-  .feature-grid p { color:var(--muted); margin:0; }
-  .f { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,4vw,64px); align-items:center; margin-bottom:20px; padding:clamp(22px,5vw,68px); border-radius:28px; background:#e8f4ff; }
-  .f.flip { background:#fff0d9; }
-  .f.flip .txt { order:2; }
-  .txt p { color:var(--muted); max-width:42ch; }
-  .shot { justify-self:center; width:min(245px,100%); }
-  .shot img { box-shadow:0 20px 40px #161c4932; }
-  .ticks { padding-left:1.15em; }
-  .ticks li { margin-block:7px; }
-  .ticks li::marker { color:var(--blue); }
-  .extras #games { background:radial-gradient(ellipse at 74% 68%,#394cb7,transparent 55%),#141a53; color:white; }
-  .extras #games p { color:#edf0ff; }
-  .extras .f.flip { background:#eaf6ef; }
-  .extras .f.flip .txt { order:0; }
-  .extras .f.flip .shot { width:min(172px,100%); }
-  .solo { display:block; background:#f1f2fa; }
-  .plans { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:15px; }
-  .plan { min-width:0; padding:clamp(16px,3vw,30px); background:white; border:1px solid var(--line); border-radius:18px; }
-  .paid { border:2px solid #7284ee; background:#f8f9ff; }
-  .price { display:flex; flex-wrap:wrap; gap:8px 18px; }
-  .price b { color:#2336b5; }
-  .plus .fine { margin:16px 0 0; max-width:74ch; font-size:14px; }
-  .end { text-align:center; background:#fff0a8; border-radius:28px; padding:clamp(28px,6vw,65px) 16px; margin-bottom:36px; }
-  .end .cta { justify-content:center; }
-  footer { border-top:1px solid var(--line); padding:22px 0 34px; font-size:15px; color:var(--muted); }
-  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
-  @media(prefers-reduced-motion:no-preference) { .phone { animation:lift .65s ease-out both; } @keyframes lift { from { transform:translateY(12px) rotate(5deg); opacity:.7; } to { transform:translateY(0) rotate(8deg); opacity:1; } } }
-  @media(max-width:690px) { header { min-height:62px; } .brand { font-size:24px; } .brand img { width:34px; } nav { font-size:14px; } .hero,.preview,.f,.extras,.plans { grid-template-columns:minmax(0,1fr); } .hero { border-radius:24px; gap:24px; } h1 br { display:none; } .stage { min-height:0; padding-block:12px; } .phone { width:min(198px,65%); } .extras { gap:0; } .f.flip .txt { order:0; } }
-  @media(max-width:780px) { .hero { grid-template-columns:minmax(0,1fr); gap:24px; } .stage { min-height:0; padding-block:18px; } .phone { width:min(210px,65%); } .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media(max-width:470px) { .feature-grid { grid-template-columns:minmax(0,1fr); } }
+  h1,h2 { font-family:var(--serif); font-weight:400; letter-spacing:-.035em; }
+  .wrap { width:min(1320px,100%); margin:auto; padding-inline:clamp(18px,4vw,56px); }
+  .skip { position:absolute; left:16px; top:12px; z-index:9; padding:8px 14px; background:var(--panel); transform:translateY(-200%); }
+  .skip:focus { transform:none; }
 
-  :root { --paper:#f8f5ed; --ink:#102d36; --muted:#405b60; --blue:#176a66; --line:#d7dfd7; }
-  .hero { background:linear-gradient(135deg,#082d37,#174550 62%,#206164); gap:clamp(22px,5vw,84px); grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:clamp(22px,4.2vw,62px); }
-  h1 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.052em; line-height:1; font-size:clamp(45px,6.1vw,91px); }
-  h1 em { color:#ffdaaa; font-style:italic; }
-  .kicker { color:#c6e7e1; }
-  .lede { color:#e5f3f0; }
-  .stage { min-height:0; padding:26px 0; }
-  .stage::before { content:none; }
-  .skyline { position:absolute; z-index:-1; inset:0 4% 0 4%; border-radius:48% 48% 39% 39% / 33% 33% 30% 30%; border:8px solid #d8d6cc; box-shadow:0 0 0 5px #091f29, inset 0 0 36px #15374691; background:radial-gradient(ellipse at 21% 65%,#ffedc9bd,transparent 27%),radial-gradient(ellipse at 85% 79%,#fff1d9a6,transparent 31%),radial-gradient(ellipse at 29% 82%,#fff5e1ad,transparent 31%),linear-gradient(#265f84 10%,#8ec2ca 46%,#fce4b8 64%,#d9ac94 73%,#536b7c 87%); }
-  .phone { width:min(234px,65%); transform:rotate(-5deg); border-color:#d0e2e3; box-shadow:12px 24px 50px #092431a6; animation:none; }
-  .preview { margin-top:25px; padding:14px 16px; background:#fff9ec; color:var(--ink); border:0; border-radius:15px; }
-  .preview h2 { text-transform:uppercase; font-size:13px; letter-spacing:.1em; }
-  .airports { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; color:#175b58; }
+  /* Hero: the wing at dusk, full width */
+  .top { position:relative; isolation:isolate; overflow:hidden; background:var(--night) url('/jetpal/jetpal-wing.jpg') 70% 40% / cover no-repeat; }
+  .top::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#080f22 0%,#080f22f0 30%,#080f2299 58%,#080f2233 100%),linear-gradient(transparent 70%,#080f22 100%); }
+  header { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; font-size:28px; font-weight:700; letter-spacing:-.03em; text-decoration:none; white-space:nowrap; }
+  .brand img { border-radius:11px; }
+  nav { display:flex; align-items:center; gap:clamp(14px,2.4vw,34px); font-size:16px; font-weight:600; }
+  nav a { text-decoration:none; color:#d6e2f3; } nav a:hover { color:#fff; }
+  nav .store img { width:120px; height:40px; }
+
+  .hero { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(24px,5vw,80px); align-items:center; padding:clamp(24px,4vw,60px) 0 clamp(48px,7vw,110px); }
+  .tag { color:var(--sky); font-weight:600; font-size:17px; margin-bottom:16px; }
+  h1 { font-size:clamp(50px,6.4vw,100px); line-height:.98; margin-bottom:24px; }
+  h1 em { display:block; color:var(--peach); }
+  .lede { color:#dbe6f5; font-size:clamp(18px,1.6vw,22px); max-width:29em; margin-bottom:28px; }
+  .cta { display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; }
+  .store img { width:168px; height:56px; }
+  .more { font-weight:600; font-size:16px; color:var(--sky); text-underline-offset:5px; }
+
+  /* Sample trip, shaped like a boarding pass */
+  .pass { position:relative; max-width:520px; margin-top:36px; display:grid; grid-template-columns:minmax(0,1fr) 132px; background:#f7f3ea; color:#0f2238; border-radius:18px; box-shadow:0 24px 60px #0008; }
+  .pass::before,.pass::after { content:""; position:absolute; right:124px; width:16px; height:16px; border-radius:50%; background:#0b1630; }
+  .pass::before { top:-8px; } .pass::after { bottom:-8px; }
+  .pass-main { padding:18px 20px 16px; }
+  .pass h2 { font-family:Barlow,system-ui,sans-serif; font-size:14px; font-weight:600; letter-spacing:0; color:#53657a; margin:0 0 6px; }
+  .airports { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; margin:0 0 12px; }
+  .airports strong { display:block; font-size:34px; line-height:1; font-weight:700; letter-spacing:.04em; }
+  .airports small { font-size:13px; color:#53657a; }
   .airports span:last-child { text-align:right; }
-  .airports strong,.airports small { display:block; }
-  .airports strong { font-size:30px; line-height:1; letter-spacing:.055em; }
-  .airports small { font-size:13px; color:var(--muted); }
-  .ticket fieldset::before { border-color:#8aa39d; }
-  .ticket label::before { border-color:#27736b; background:#fff9ec; }
-  .ticket label:has(:checked) { color:#105951; }
-  .ticket label:has(:checked)::before { background:#176a66; border-color:#176a66; box-shadow:0 0 0 4px #176a6633; }
-  .ticket label:has(:focus-visible) { outline-color:#a34c20; }
-  #sample-status { min-height:0; background:#dfede5; color:#153e3e; font-size:17px; }
-  .tracking h2,.extras h2,.plus h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.04em; }
-  .feature-grid { gap:18px; }
-  .feature-grid article { display:grid; grid-template-rows:auto 1fr auto; gap:8px; border:1px solid var(--line); background:#e8f0e9; border-radius:22px; padding-bottom:0; overflow:hidden; }
-  .feature-grid article:nth-child(2) { background:#e4eef2; }
-  .feature-grid article:nth-child(3) { background:#f4e6d6; }
-  .feature-grid img { width:min(190px,82%); justify-self:center; margin:12px auto 0; border-radius:18px 18px 0 0; }
-  .explore { color:var(--muted); margin:18px 0 0; }
-  .extras #games { background:radial-gradient(ellipse at 76% 65%,#206164,transparent 59%),#102e3e; }
-  .extras .f.flip,.solo { background:#e8eee3; }
-  .paid { border-color:#3a7e70; background:#f6fffa; }
-  .price b { font-size:24px; color:#125b55; }
-  .end { background:#f6ddad; }
-  @media(max-width:780px) { .hero { grid-template-columns:minmax(0,1fr); } .stage { padding:20px 0; } .skyline { inset:0 max(4%,calc((100% - 330px)/2)); } }
-  @media(max-width:690px) { h1 br { display:initial; } .feature-grid img { width:min(165px,65%); } }
-  :root { color-scheme:dark; --paper:#080f22; --ink:#f1f6ff; --muted:#bdcde1; --blue:#9ad8ff; --line:#354c69; }
-  /* Full-viewport sky, behind every section. */
-  body { isolation:isolate; background:var(--paper); }
-  body::before {
-    content:"";
-    position:fixed;
-    z-index:-1;
-    inset:0;
-    pointer-events:none;
-    background:
-      linear-gradient(90deg,transparent 5%,#080f22a8 29%,#080f22bd 51%,#080f2280 73%,transparent 95%),
-      radial-gradient(ellipse 28% 12% at -4% 69%,#b5b4c7 1%,#6e819f 39%,transparent 93%),
-      radial-gradient(ellipse 23% 11% at 9% 77%,#8e9db6 0%,#4b6389 46%,transparent 93%),
-      radial-gradient(ellipse 38% 15% at 0% 90%,#7089ac 0%,#304969 54%,transparent 94%),
-      radial-gradient(ellipse 24% 10% at 103% 62%,#dfbfae 0%,#8c8299 39%,transparent 92%),
-      radial-gradient(ellipse 20% 11% at 93% 73%,#a8aec4 0%,#5d7395 47%,transparent 91%),
-      radial-gradient(ellipse 40% 19% at 105% 87%,#7892b0 0%,#314b70 56%,transparent 95%),
-      radial-gradient(ellipse 56% 20% at 24% 104%,#425d82 10%,transparent 80%),
-      radial-gradient(ellipse 66% 20% at 103% 55%,#a17b7b55,transparent 83%),
-      linear-gradient(175deg,#080f22 4%,#142c49 51%,#192e4c 72%,#080f22 100%);
-  }
-  .tracking h2,.explore { text-shadow:0 2px 12px #080f22; }
-  @media(max-width:780px) {
-    body::before { box-shadow:inset 0 0 0 100vmax #080f223f; }
-  }
-  .skip { background:#142742; }
-  .hero { background:linear-gradient(120deg,#07142c,#102f51 57%,#285f8d); border:1px solid #42668a; }
-  .hero::before { content:""; position:absolute; z-index:-1; inset:0; pointer-events:none; background:linear-gradient(90deg,#07142c 9%,#07142cc9 41%,transparent 82%),radial-gradient(ellipse 24% 21% at 100% 82%,#bcd7ec 32%,#7e9dbb80 63%,transparent 78%),radial-gradient(ellipse 26% 20% at 82% 89%,#d1deef 27%,#7895b780 63%,transparent 79%),radial-gradient(ellipse 26% 14% at 68% 91%,#a1bbd6 24%,#6b89aa70 57%,transparent 76%),radial-gradient(ellipse 41% 25% at 87% 106%,#6889af 36%,transparent 79%); }
-  .skyline { overflow:hidden; border-color:#a9c1d7; box-shadow:0 0 0 5px #09152a,inset 0 0 35px #071427a0; background:linear-gradient(#0b2a52,#376f9b 42%,#ebb491 64%,#526b8a 84%); }
-  .skyline::before { content:""; position:absolute; inset:40% -15% -8%; background:radial-gradient(ellipse 33% 28% at 10% 50%,#f1d8cf 24%,#a7b3d1 52%,transparent 72%),radial-gradient(ellipse 37% 28% at 89% 56%,#ffe5d0 27%,#9db9d2 54%,transparent 75%),radial-gradient(ellipse 36% 27% at 52% 66%,#d4dff0 27%,#859fbd 59%,transparent 78%),radial-gradient(ellipse 60% 29% at 50% 95%,#c1d3e9 26%,#7794b4 60%,transparent 79%); }
-  .preview { background:#101f38; border:1px solid #496485; }
-  .airports,.ticket label:has(:checked) { color:#a9e1ff; }
-  .ticket fieldset::before { border-color:#7696b8; }
-  .ticket label::before { background:#101f38; border-color:#a9e1ff; }
-  .ticket label:has(:checked)::before { background:#a9e1ff; border-color:#a9e1ff; }
-  .ticket label:has(:focus-visible) { outline-color:#ffdaaa; }
-  #sample-status { background:#243b59; color:#f2f7ff; }
-  .feature-grid article,.feature-grid article:nth-child(2),.feature-grid article:nth-child(3) { background:linear-gradient(155deg,#1a3150,#101c33); }
-  .extras #games { background:radial-gradient(ellipse at 76% 65%,#254976,transparent 63%),#131e39; }
-  .extras .f.flip,.solo { background:#111e35; }
-  .plan { background:#0d192e; }
-  .paid { background:#172d49; border-color:#759ec7; }
-  .price b { color:#ffdaaa; }
-  .end { background:linear-gradient(125deg,#162b48,#26496b); }
-  .hero { min-height:0; padding:clamp(20px,3.6vw,52px); }
-  .hero h1 { font-size:clamp(40px,5.8vw,84px); margin-bottom:14px; }
-  .hero .cta { margin-top:16px; }
-  .preview { margin-top:16px; }
-  .stage .phone { width:min(205px,65%); }
-  .gallery { padding:clamp(28px,4vw,52px) 0; }
-  .gallery h2,.plus h2 { font-family:Georgia,serif; font-weight:400; }
-  .gallery-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-  .gallery-tabs button { min-height:44px; padding:7px 12px; border:1px solid var(--line); border-radius:10px; background:#132541; color:var(--ink); font:inherit; font-size:15px; font-weight:700; cursor:pointer; }
-  .gallery-tabs button[aria-selected="true"] { background:#a9e1ff; color:#102541; border-color:#a9e1ff; }
-  .gallery-tabs button:focus-visible { outline:3px solid #ffdaaa; outline-offset:3px; }
-  .gallery-panel { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:clamp(14px,4vw,48px); padding:clamp(16px,3vw,34px); margin-bottom:10px; border-radius:22px; border:1px solid var(--line); background:linear-gradient(145deg,#14243e,#1b3657); }
-  .gallery [hidden] { display:none; }
-  .gallery-panel h3 { margin-bottom:8px; font-size:clamp(21px,3vw,34px); line-height:1.1; }
-  .gallery-panel p { margin:0 0 8px; max-width:60ch; color:var(--muted); }
-  .gallery-panel img { width:clamp(118px,17vw,155px); border-radius:16px; box-shadow:0 10px 28px #050b1680; }
-  .solo { padding:clamp(18px,3.4vw,44px); }
-  .solo .cta { margin-top:16px; }
-  @media(max-width:780px) {
-    .hero { grid-template-columns:minmax(0,1fr); }
-    .hero .stage { display:none; }
-  }
-  @media(max-width:520px) {
-    .gallery-panel { grid-template-columns:minmax(0,1fr); }
-    .gallery-panel img { width:118px; justify-self:center; }
-    .plans { gap:10px; }
-  }
-  .hero { background:#091529; }
-  .hero::before { background:linear-gradient(90deg,#071326 4%,#09162bf5 32%,#09162b88 55%,transparent 85%); z-index:-1; }
-  .flight-scene { position:absolute; inset:0; z-index:-2; pointer-events:none; background:#091529 url('/jetpal/jetpal-wing.jpg') right center / cover no-repeat; }
-  .stage .phone { filter:drop-shadow(0 24px 28px #02091984); }
-  .preview .airports { display:grid; grid-template-columns:auto minmax(0,1fr) auto; }
-  .flight-path { position:relative; height:1px; margin-inline:10px; border-top:1px dashed #7196b9; }
-  .flight-path i { position:absolute; top:0; left:5%; transform:translate(-50%,-55%); color:#ffdaaa; font-style:normal; background:#101f38; padding:0 4px; }
-  .preview:has([value="board"]:checked) .flight-path i { left:50%; }
-  .preview:has([value="land"]:checked) .flight-path i { left:95%; }
-  @media(prefers-reduced-motion:no-preference) { .flight-path i { transition:left .35s ease; } }
-  #sample-status { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 11px; }
-  #sample-status strong { color:#ffdaaa; font-size:25px; }
-  #sample-status span { font-size:15px; }
-  .gallery-panel .screen-link { display:block; width:min(245px,32vw); color:#c9e7ff; font-size:14px; text-align:center; text-underline-offset:4px; }
-  .gallery-panel .screen-link img { width:100%; height:clamp(145px,19vw,210px); object-fit:cover; object-position:50% 15%; margin-bottom:7px; }
-  .gallery-panel .screen-tools img { object-position:50% 39%; }
-  @media(max-width:780px) { .hero::before { background:linear-gradient(90deg,#071326f2 0%,#09162bab 71%,#09162b44); } .flight-scene { background-position:83% center; } }
-  @media(max-width:520px) { .gallery-panel .screen-link { width:min(250px,100%); justify-self:center; } }
-  .gallery-panel:has(.travel-visual) { grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); }
-  .travel-visual { min-width:0; }
-  .gallery-panel .travel-photo { width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:14px; }
-  .app-preview-link { display:inline-flex; align-items:center; min-height:44px; color:#bde4ff; font-size:15px; font-weight:700; text-underline-offset:4px; }
-  @media(max-width:660px) { .gallery-panel:has(.travel-visual) { grid-template-columns:minmax(0,1fr); } .travel-visual { grid-row:1; } }
+  .path { position:relative; border-top:2px dashed #9fb0c3; }
+  .path i { position:absolute; top:0; left:6%; transform:translate(-50%,-55%); background:#f7f3ea; padding:0 4px; color:#1e5fbf; font-style:normal; transition:left .4s ease; }
+  .pass:has([value="board"]:checked) .path i { left:50%; }
+  .pass:has([value="land"]:checked) .path i { left:94%; }
+  fieldset { display:flex; gap:6px; border:0; margin:0; padding:0; min-inline-size:0; }
+  legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  fieldset label { flex:1; position:relative; text-align:center; padding:8px 6px; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; color:#3d5068; background:#e9e3d6; }
+  fieldset input { position:absolute; opacity:0; }
+  fieldset label:has(:checked) { background:#0f2238; color:#fff; }
+  .pass-stub { display:grid; place-content:center; text-align:center; gap:2px; padding:14px 10px; border-left:2px dashed #c9c0ad; }
+  .pass-stub strong { font-size:28px; line-height:1.05; font-weight:700; color:#1e5fbf; }
+  .pass-stub span { font-size:14px; color:#53657a; }
 
-  /* Dec 1 review: real app screens, mobile hero phone, free plan list, FAQ */
-  .screens { display:flex; justify-content:center; align-items:flex-start; gap:clamp(10px,2vw,22px); min-width:0; }
-  .ph { margin:0; width:clamp(130px,15vw,190px); padding:5px; border-radius:26px; background:#0b1121; border:1px solid #6f8fb3; box-shadow:0 18px 40px #02091980; }
-  .ph img { border-radius:21px; width:100%; }
-  .screens .ph-2 { margin-top:34px; }
-  .gallery-panel:has(.screens) { grid-template-columns:minmax(0,1fr) auto; }
-  .combo { position:relative; padding-bottom:18px; }
-  .combo .ph-float { position:absolute; right:-6px; bottom:0; width:clamp(104px,12vw,150px); z-index:1; transform:rotate(4deg); }
-  .combo .travel-photo { width:88%; }
-  .plan .price b { font-size:24px; }
-  .plan .small { margin:10px 0 0; font-size:15px; color:var(--muted); }
-  .plan:not(.paid) .ticks li::marker { color:#9ad8ff; }
-  .faq { padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,64px); max-width:860px; }
-  .faq h2 { font-family:Georgia,serif; font-weight:400; }
-  .faq details { border:1px solid var(--line); border-radius:14px; background:#0d192e; margin-bottom:10px; }
-  .faq summary { cursor:pointer; padding:16px 18px; font-weight:700; list-style-position:inside; min-height:44px; }
-  .faq summary:focus-visible { outline:3px solid #ffdaaa; outline-offset:2px; border-radius:14px; }
-  .faq details p { margin:0; padding:0 18px 16px; color:var(--muted); }
-  .faq a { color:#a9e1ff; }
-  @media(max-width:780px) {
-    .hero .stage { display:grid; padding:6px 0 0; }
-    .hero .stage .phone { width:min(200px,58%); transform:rotate(-4deg); }
+  .stage { position:relative; justify-self:center; }
+  .phone { margin:0; width:min(320px,70vw); padding:7px; border-radius:44px; background:#050b18; border:1px solid #6d8bb0; box-shadow:0 40px 90px #01061299; transform:rotate(-3deg); }
+  .phone img { border-radius:37px; }
+
+  /* The trip, chapter by chapter */
+  .chapters { padding:clamp(40px,6vw,90px) 0 clamp(20px,3vw,40px); }
+  .intro { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:20px 60px; align-items:end; margin-bottom:clamp(36px,5vw,70px); }
+  h2 { font-size:clamp(40px,4.4vw,66px); line-height:1; margin-bottom:0; }
+  .intro p { color:var(--muted); margin:0; max-width:32em; }
+  .ch { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(30px,6vw,90px); align-items:center; margin-bottom:clamp(60px,8vw,120px); }
+  .ch.rev { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+  .ch.rev .art { order:2; }
+  .art { position:relative; padding-bottom:40px; }
+  .photo { width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:26px; }
+  .ph { margin:0; padding:5px; border-radius:30px; background:#050b18; border:1px solid #6d8bb0; box-shadow:0 26px 60px #000b; }
+  .ph img { border-radius:25px; }
+  .art .ph { position:absolute; bottom:0; width:clamp(130px,15vw,210px); }
+  .ch:not(.rev) .art .ph { right:-24px; } .ch.rev .art .ph { left:-24px; }
+  .when { color:var(--peach); font-weight:600; font-size:17px; margin-bottom:10px; }
+  .ch h3 { font-family:var(--serif); font-weight:400; font-size:clamp(32px,3.2vw,46px); line-height:1.05; letter-spacing:-.03em; margin-bottom:16px; }
+  .ch p { color:var(--muted); }
+  .facts { list-style:none; margin:20px 0 0; padding:0; border-top:1px solid var(--line); }
+  .facts li { padding:11px 0; border-bottom:1px solid var(--line); color:#dbe6f5; font-size:17px; }
+  .pair { display:flex; gap:clamp(14px,2vw,26px); justify-content:center; align-items:flex-start; }
+  .pair .ph { position:static; width:clamp(150px,16vw,230px); }
+  .pair .ph:nth-child(2) { margin-top:60px; }
+  .tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 28px; }
+
+  /* Free vs. Plus */
+  .plus { padding:clamp(56px,8vw,110px) 0; background:linear-gradient(var(--night),var(--deep)); }
+  .plus .intro { margin-bottom:clamp(30px,4vw,50px); }
+  .plans { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(16px,2vw,28px); }
+  .plan { padding:clamp(22px,3vw,40px); border-radius:26px; border:1px solid var(--line); background:#0d1a33; }
+  .plan.paid { background:linear-gradient(160deg,#1a3558,#112442); border-color:#7aa6d6; }
+  .plan h3 { font-size:24px; margin-bottom:6px; }
+  .price { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 22px; margin-bottom:20px; color:var(--muted); }
+  .price b { font-family:var(--serif); font-weight:400; font-size:44px; color:var(--peach); letter-spacing:-.03em; }
+  .ticks { list-style:none; margin:0; padding:0; }
+  .ticks li { position:relative; padding:9px 0 9px 30px; border-top:1px solid #ffffff14; }
+  .ticks li::before { content:""; position:absolute; left:2px; top:17px; width:12px; height:7px; border-left:2px solid var(--sky); border-bottom:2px solid var(--sky); transform:rotate(-45deg); }
+  .small { margin:16px 0 0; color:var(--muted); font-size:15px; }
+  .fine { margin:24px 0 0; max-width:80ch; font-size:14px; color:#8fa2bd; }
+  .plus .cta { margin-top:26px; }
+
+  /* Questions */
+  .faq { padding:clamp(56px,8vw,110px) 0; }
+  .faq .wrap { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(30px,6vw,90px); align-items:start; }
+  .faq .side p { color:var(--muted); margin:18px 0 0; }
+  .faq a { color:var(--sky); }
+  details { border-bottom:1px solid var(--line); }
+  details:first-child { border-top:1px solid var(--line); }
+  summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; padding:22px 0; font-size:21px; font-weight:600; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font-size:28px; line-height:1; color:var(--peach); transition:transform .2s; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { margin:-6px 0 22px; color:var(--muted); max-width:44em; }
+
+  .end { position:relative; isolation:isolate; overflow:hidden; padding:clamp(70px,10vw,150px) 0; text-align:center; background:var(--night) url('/jetpal/jetpal-wing.jpg') 70% 45% / cover no-repeat; }
+  .end::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(#080f22 0%,#080f22aa 35%,#080f2266 65%,#080f22 100%); }
+  .end h2 { margin-bottom:14px; }
+  .end p { color:#dbe6f5; margin:0 auto 26px; }
+  .end .cta { justify-content:center; }
+
+  footer { border-top:1px solid var(--line); padding:24px 0 36px; font-size:15px; color:var(--muted); }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  footer a { text-decoration:none; } footer a:hover { text-decoration:underline; }
+
+  @media (max-width:1000px) {
+    .hero,.intro,.ch,.ch.rev,.plans,.faq .wrap { grid-template-columns:minmax(0,1fr); }
+    .ch.rev .art { order:0; }
+    .phone { width:min(220px,56vw); }
+    .ch:not(.rev) .art .ph { right:8px; } .ch.rev .art .ph { left:8px; }
+    .top::before { background:linear-gradient(#080f22cc,#080f22f2 55%,#080f22); }
   }
-  @media(max-width:660px) {
-    .gallery-panel:has(.screens) { grid-template-columns:minmax(0,1fr); }
-    .screens { order:-1; }
-    .ph { width:min(150px,42vw); }
-    .combo .ph-float { width:min(120px,32vw); right:0; }
-    .combo .travel-photo { width:100%; }
-    .combo { padding-bottom:40px; }
+  @media (max-width:640px) {
+    nav a:not(.store) { display:none; } nav .store img { width:105px; height:35px; } .brand { font-size:24px; }
+    .pass { grid-template-columns:minmax(0,1fr); } .pass::before,.pass::after { display:none; }
+    .pass-stub { border-left:0; border-top:2px dashed #c9c0ad; grid-auto-flow:column; justify-content:start; align-items:baseline; gap:10px; padding:12px 20px; }
+    .art .ph { width:120px; } .pair .ph { width:44vw; }
+    .tools { grid-template-columns:minmax(0,1fr); }
   }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a class="brand" href="/jetpal/"><img src="/jetpal/icon.png" alt="" width="44" height="44">Jetpal</a>
-      <nav aria-label="Jetpal"><a href="#explore">Explore</a><a href="#plus">Free vs. Plus</a></nav>
-    </header>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="top">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/jetpal/"><img src="/jetpal/icon.png" alt="" width="44" height="44">Jetpal</a>
+        <nav aria-label="Jetpal">
+          <a href="#explore">Explore</a><a href="#plus">Free vs. Plus</a><a href="#faq">Questions</a>
+          <a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="120" height="40" alt="Download Jetpal on the App Store"></a>
+        </nav>
+      </header>
 
-    <main id="main">
-    <div class="hero">
-      <div class="flight-scene" aria-hidden="true"></div>
-      <div>
-        <p class="kicker">Free flight tracker for iPhone</p>
-        <h1>Your trip starts<br><em>before takeoff.</em></h1>
-        <p class="lede">Know when to head to the airport, where to board, and which carousel has your bags. Jetpal keeps the details handy on your iPhone.</p>
-        <div class="cta">
-          <a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download on the App Store"></a>
-          <a class="tour" href="#flight-demo">Try the flight preview <span aria-hidden="true">↓</span></a>
+      <main id="main">
+        <div class="hero">
+          <div>
+            <p class="tag">Free flight tracker for iPhone</p>
+            <h1>Your trip starts <em>before takeoff.</em></h1>
+            <p class="lede">Know when to head to the airport, where to board, and which carousel has your bags. Jetpal keeps the details handy on your iPhone.</p>
+            <div class="cta">
+              <a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="168" height="56" alt="Download Jetpal on the App Store"></a>
+              <a class="more" href="#explore">See what it does</a>
+            </div>
+
+            <section class="pass" id="flight-demo" aria-labelledby="preview-title">
+              <div class="pass-main">
+                <h2 id="preview-title">Sample trip: tap a stage</h2>
+                <p class="airports"><span><strong>SFO</strong><small>San Francisco</small></span><span class="path" aria-hidden="true"><i>✈</i></span><span><strong>HNL</strong><small>Honolulu</small></span></p>
+                <fieldset><legend>Choose a flight stage</legend>
+                  <label><input type="radio" name="stage" value="leave" checked>Departing</label>
+                  <label><input type="radio" name="stage" value="board">Boarding</label>
+                  <label><input type="radio" name="stage" value="land">Landed</label>
+                </fieldset>
+              </div>
+              <p class="pass-stub" id="sample-status" aria-live="polite"><strong>35 min</strong><span>to the airport</span></p>
+            </section>
+          </div>
+          <div class="stage">
+            <figure class="phone"><img src="/jetpal/flight.webp" width="600" height="1304" alt="A flight card in Jetpal: Alaska Airlines from San Francisco to Honolulu, on time, with departure and arrival times" fetchpriority="high"></figure>
+          </div>
         </div>
-    <section class="preview" id="flight-demo" aria-labelledby="preview-title">
-      <h2 id="preview-title">Sample trip</h2>
-      <p class="airports"><span><strong>SFO</strong><small>San Francisco</small></span><span class="flight-path" aria-hidden="true"><i>✈</i></span><span><strong>HNL</strong><small>Honolulu</small></span></p>
-      <div class="ticket">
-        <fieldset><legend>Choose a flight stage</legend>
-          <label><input type="radio" name="stage" value="leave" checked><span>Departing</span></label>
-          <label><input type="radio" name="stage" value="board"><span>Boarding</span></label>
-          <label><input type="radio" name="stage" value="land"><span>Landed</span></label>
-        </fieldset>
-        <p id="sample-status" aria-live="polite"><strong>35 min</strong> <span>to the airport</span></p>
-      </div>
-    </section>
-      </div>
-      <div class="stage"><div class="phone"><img src="/jetpal/flight.webp" alt="A flight card in Jetpal showing the flight's status in a plain sentence" width="600" height="1304" fetchpriority="high"></div></div>
+      </main>
     </div>
-
-
-    <section class="gallery" id="explore" aria-labelledby="explore-title">
-      <h2 id="explore-title">Explore Jetpal</h2>
-      <div class="gallery-tabs" role="tablist" aria-label="Jetpal features" hidden>
-        <button type="button" id="tab-track" role="tab" aria-controls="panel-track" aria-selected="true">Tracking</button>
-        <button type="button" id="tab-games" role="tab" aria-controls="panel-games" aria-selected="false" tabindex="-1">Offline Games</button>
-        <button type="button" id="tab-tools" role="tab" aria-controls="panel-tools" aria-selected="false" tabindex="-1">Travel Tools</button>
-      </div>
-      <div class="gallery-panel" id="panel-track">
-        <div><h3>From check-in to baggage claim</h3><p>Find flights by number or route and day. Check the drive to the airport and see the plane coming in for your flight.</p><p>Get delay, gate-change and landing alerts, follow your plane on the map or Lock Screen, and check destination weather and baggage claim.</p><p>Ask the travel helper about your trip or explore U.S. airport delays and airline news.</p></div>
-        <div class="screens"><figure class="ph"><img src="/jetpal/find.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Finding a flight in Jetpal by route and day"></figure><figure class="ph ph-2"><img src="/jetpal/weather.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal showing the weather and the plane at both airports"></figure></div>
-      </div>
-      <div class="gallery-panel" id="panel-games">
-        <div><h3>Play in airplane mode</h3><p>Play Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes or Flight Bingo.</p><p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones without internet.</p></div>
-        <div class="travel-visual combo"><figure class="ph ph-float"><img src="/jetpal/games.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal's offline games: Trivia, Air Hockey, Sea Battle, Sudoku and more"></figure><img class="travel-photo" src="/jetpal/jetpal-cabin.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="A passenger playing on his phone in a three-seat economy row beside a sunset window"></div>
-      </div>
-      <div class="gallery-panel" id="panel-tools">
-        <div><h3>Pack a travel toolkit</h3><p>Check the world clock, convert currency and units, make a packing list, calculate a tip, or find which side of the plane faces the sunset.</p><p>An optional free account with Apple, Google or email syncs trips to a new phone.</p></div>
-        <div class="screens one"><figure class="ph"><img src="/jetpal/toolkit.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal’s travel toolkit with currency, world clock and packing list shortcuts"></figure></div>
-      </div>
-    </section>
-    <section class="f solo" id="plus">
-      <div class="txt plus">
-        <h2>Free vs. Plus</h2>
-        <div class="plans"><section class="plan"><h3>Free</h3><div class="price"><span><b>$0</b> forever</span></div><ul class="ticks"><li>Up to 5 upcoming trips (watch a short ad to add one more)</li><li>Delay, gate-change and landing alerts</li><li>Live map and Lock Screen updates</li><li>The plane coming in to your flight</li><li>Offline games and the travel toolkit</li><li>3 travel helper questions a day</li></ul><p class="small">Free Jetpal shows a few ads.</p></section><section class="plan paid"><h3>Jetpal Plus</h3>        <div class="price"><span><b>$14.99</b> a year, with a 1-week free trial</span><span><b>$1.99</b> a month</span></div><ul class="ticks">
-          <li>No ads, including the games</li>
-          <li>Unlimited trips</li>
-          <li>Early warning when the plane coming in to your flight is late</li>
-          <li>Alerts for airports you star: ground stops and big delays</li>
-          <li>Up to 60 travel helper questions a day</li>
-          <li>Your full flight passport with a yearly recap</li>
-          <li>More games and a daily trivia challenge</li>
-        </ul>
-
-        </section></div>
-        <p class="fine">Prices in U.S. dollars; they may differ in other countries. The subscription renews automatically unless it's turned off at least 24 hours before the end of the period. Manage or cancel it in your Apple ID settings.</p>
-        <div class="cta"><a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download on the App Store"></a></div>
-      </div>
-    </section>
-
-    <section class="faq" id="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions</h2>
-      <details><summary>Is Jetpal free?</summary><p>Yes. Jetpal is free to download and use with a few ads and up to 5 upcoming trips. Jetpal Plus is optional and removes the ads, unlocks unlimited trips and adds extra alerts and games.</p></details>
-      <details><summary>Does it work without Wi-Fi on the plane?</summary><p>The games and the travel toolkit work fully offline. Flight status, alerts and the live map need a connection, so they update again once you're back online.</p></details>
-      <details><summary>Do I need an account?</summary><p>No. An account is optional. If you make one with Apple, Google or email, your trips, lists and game stats move with you to a new phone.</p></details>
-      <details><summary>Are my trips private?</summary><p>Yes. Jetpal doesn't track you across other apps or websites, and your trips are only yours. See the <a href="/privacy.html#flyday">privacy policy</a> for the details.</p></details>
-      <details><summary>How do I cancel Jetpal Plus?</summary><p>Plus is billed through your Apple ID. Turn it off in your iPhone's Settings under your name, then Subscriptions, at least 24 hours before it renews.</p></details>
-    </section>
-
-    </main>
   </div>
+
+  <section class="chapters" id="explore" aria-labelledby="explore-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="explore-title">One app for the whole trip</h2>
+        <p>From the drive to the airport to the bag carousel, plus something to do in between when there's no Wi-Fi.</p>
+      </div>
+
+      <article class="ch">
+        <div class="art">
+          <img class="photo" src="/jetpal/jetpal-terminal.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="Two travelers walking through an airport terminal, one checking his phone">
+          <figure class="ph"><img src="/jetpal/find.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Finding a flight in Jetpal by route and day"></figure>
+        </div>
+        <div>
+          <p class="when">On the ground</p>
+          <h3>From check-in to baggage claim</h3>
+          <p>Find flights by number or route and day. Check the drive to the airport and see the plane coming in for your flight.</p>
+          <ul class="facts">
+            <li>Delay, gate-change and landing alerts</li>
+            <li>Your plane on the map and the Lock Screen</li>
+            <li>Weather where you land, and your baggage claim</li>
+            <li>A travel helper for questions about your trip</li>
+            <li>U.S. airport delays and airline news</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="ch rev">
+        <div class="art">
+          <img class="photo" src="/jetpal/jetpal-cabin.jpg" width="1080" height="720" loading="lazy" decoding="async" alt="A passenger playing on his phone in an airplane cabin beside a sunset window">
+          <figure class="ph"><img src="/jetpal/games.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal's offline games: Trivia, Air Hockey, Sea Battle, Sudoku and more"></figure>
+        </div>
+        <div>
+          <p class="when">In the air</p>
+          <h3>Play in airplane mode</h3>
+          <p>Trivia with 800 aviation and travel questions, Sudoku, Crossword, Word Search, Solitaire, Airport Codes and Flight Bingo, all without internet.</p>
+          <p>Air Hockey and Sea Battle work against the phone, with two people on one phone, or on two iPhones with no connection at all.</p>
+        </div>
+      </article>
+
+      <article class="ch">
+        <div class="pair">
+          <figure class="ph"><img src="/jetpal/weather.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal showing the weather at both airports and facts about the plane"></figure>
+          <figure class="ph"><img src="/jetpal/toolkit.webp" width="600" height="1304" loading="lazy" decoding="async" alt="Jetpal's travel toolkit with currency, world clock and packing list"></figure>
+        </div>
+        <div>
+          <p class="when">Wherever you're going</p>
+          <h3>A travel toolkit in your pocket</h3>
+          <p>An optional free account with Apple, Google or email moves your trips to a new phone.</p>
+          <ul class="facts tools">
+            <li>World clock</li><li>Currency converter</li>
+            <li>Unit converter</li><li>Packing list</li>
+            <li>Tip calculator</li><li>Which side faces the sunset</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="plus" id="plus" aria-labelledby="plus-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="plus-title">Free vs. Plus</h2>
+        <p>Jetpal is free to use. Plus takes away the ads and adds a few extras for frequent flyers.</p>
+      </div>
+      <div class="plans">
+        <section class="plan">
+          <h3>Free</h3>
+          <div class="price"><span><b>$0</b> forever</span></div>
+          <ul class="ticks">
+            <li>Up to 5 upcoming trips (watch a short ad to add one more)</li>
+            <li>Delay, gate-change and landing alerts</li>
+            <li>Live map and Lock Screen updates</li>
+            <li>The plane coming in to your flight</li>
+            <li>Offline games and the travel toolkit</li>
+            <li>3 travel helper questions a day</li>
+          </ul>
+          <p class="small">Free Jetpal shows a few ads.</p>
+        </section>
+        <section class="plan paid">
+          <h3>Jetpal Plus</h3>
+          <div class="price"><span><b>$14.99</b> a year, with a 1-week free trial</span><span><b>$1.99</b> a month</span></div>
+          <ul class="ticks">
+            <li>No ads, including the games</li>
+            <li>Unlimited trips</li>
+            <li>Early warning when the plane coming in to your flight is late</li>
+            <li>Alerts for airports you star: ground stops and big delays</li>
+            <li>Up to 60 travel helper questions a day</li>
+            <li>Your full flight passport with a yearly recap</li>
+            <li>More games and a daily trivia challenge</li>
+          </ul>
+        </section>
+      </div>
+      <p class="fine">Prices in U.S. dollars; they may differ in other countries. The subscription renews automatically unless it's turned off at least 24 hours before the end of the period. Manage or cancel it in your Apple ID settings.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="side">
+        <h2 id="faq-title">Questions</h2>
+        <p>Something else? Email <a href="mailto:info@orvixaero.com">info@orvixaero.com</a> and the Orvix team will get back to you.</p>
+      </div>
+      <div>
+        <details><summary>Is Jetpal free?</summary><p>Yes. Jetpal is free to download and use with a few ads and up to 5 upcoming trips. Jetpal Plus is optional and removes the ads, unlocks unlimited trips and adds extra alerts and games.</p></details>
+        <details><summary>Does it work without Wi-Fi on the plane?</summary><p>The games and the travel toolkit work fully offline. Flight status, alerts and the live map need a connection, so they update again once you're back online.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. An account is optional. If you make one with Apple, Google or email, your trips, lists and game stats move with you to a new phone.</p></details>
+        <details><summary>Are my trips private?</summary><p>Yes. Jetpal doesn't track you across other apps or websites, and your trips are only yours. See the <a href="/privacy.html#flyday">privacy policy</a> for the details.</p></details>
+        <details><summary>How do I cancel Jetpal Plus?</summary><p>Plus is billed through your Apple ID. Turn it off in your iPhone's Settings under your name, then Subscriptions, at least 24 hours before it renews.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="end">
+    <div class="wrap">
+      <h2>Bring Jetpal on your next flight</h2>
+      <p>Free on iPhone, and no account needed.</p>
+      <div class="cta"><a class="store" href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="168" height="56" alt="Download Jetpal on the App Store"></a></div>
+    </div>
+  </div>
+
   <footer>
-    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> · <a href="/privacy.html#flyday">Privacy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></span></div>
+    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> &nbsp; <a href="/privacy.html#flyday">Privacy</a> &nbsp; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></span></div>
   </footer>
 <script>
-  const sampleUpdates = {
-    leave: ['35 min', 'to the airport'],
-    board: ['Gate 12', 'Your flight is boarding'],
-    land: ['Carousel 4', 'Pick up your bags']
-  };
-  const preview = document.querySelector('.preview fieldset');
-  preview.addEventListener('change', (event) => {
-    if (event.target.name === 'stage') {
-      const [detail, context] = sampleUpdates[event.target.value];
-      const status = document.getElementById('sample-status');
-      status.querySelector('strong').textContent = detail;
-      status.querySelector('span').textContent = context;
-    }
-  });
-</script>
-<script>
-  (() => {
-    const tablist = document.querySelector('.gallery-tabs');
-    const tabs = [...tablist.querySelectorAll('button')];
-    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    panels.forEach((panel, index) => {
-      panel.setAttribute('role', 'tabpanel');
-      panel.setAttribute('aria-labelledby', tabs[index].id);
-      panel.tabIndex = 0;
-    });
-    function activate(index) {
-      tabs.forEach((tab, position) => {
-        const selected = index === position;
-        tab.setAttribute('aria-selected', String(selected));
-        tab.tabIndex = selected ? 0 : -1;
-        panels[position].hidden = !selected;
-      });
-    }
-    tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => activate(index));
-      tab.addEventListener('keydown', event => {
-        const positions = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 };
-        if (!Object.hasOwn(positions, event.key)) return;
-        event.preventDefault();
-        activate(positions[event.key]);
-        tabs[positions[event.key]].focus();
-      });
-    });
-    activate(0);
-    tablist.hidden = false;
+  (function(){
+    var s={leave:['35 min','to the airport'],board:['Gate 12','your flight is boarding'],land:['Carousel 4','pick up your bags']};
+    var f=document.querySelector('#flight-demo fieldset'),o=document.getElementById('sample-status');
+    f.addEventListener('change',function(e){var v=s[e.target.value];if(!v)return;o.querySelector('strong').textContent=v[0];o.querySelector('span').textContent=v[1];});
   })();
 </script>
 <script>try{var m=new URLSearchParams(location.search).get("me");if(m==="1")localStorage.setItem("orvix.me","1");if(m==="0")localStorage.removeItem("orvix.me");if(!localStorage.getItem("orvix.me")&&!/^(localhost|127\.)/.test(location.hostname)){var q=new URLSearchParams(location.search);fetch("https://uxnjglagrrprnsliyaed.supabase.co/functions/v1/site-hit",{method:"POST",keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,utm:{source:q.get("utm_source")||"",medium:q.get("utm_medium")||"",campaign:q.get("utm_campaign")||""}})}).catch(function(){})}}catch(e){}</script>
