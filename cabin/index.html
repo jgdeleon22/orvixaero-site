@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1424">
+<meta name="theme-color" content="#140d15">
 <title>Orvix Cabin: Flight attendant trips, live</title>
 <meta name="description" content="Orvix Cabin is the trip app for flight attendants: delays and gates in red, the plane coming in, rest under the FAA rules, layovers, pay with your rigs, crashpads and commuting. Coming soon to the App Store.">
 <link rel="canonical" href="https://orvixaero.com/cabin/">
@@ -17,110 +17,234 @@
 <meta property="og:image" content="https://orvixaero.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme:dark; --paper:#0b1424; --panel:#13213a; --ink:#f3f6fb; --muted:#b7c5d8; --line:#2f4566; --warm:#ffb38a; font-family:Barlow,system-ui,sans-serif; }
+  :root {
+    color-scheme:dark;
+    --dusk:#140d15; --plum:#1f1420; --panel:#2a1b29; --line:#4a3044;
+    --ink:#fbf3ec; --muted:#cbb6ad; --amber:#ff9a47; --sun:#ffc27a; --late:#ff5d52;
+    --display:"Barlow Condensed","Arial Narrow","DejaVu Sans Condensed",system-ui,sans-serif;
+    font-family:Barlow,system-ui,sans-serif;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:radial-gradient(ellipse 70% 40% at 80% 0%,#2a3f66 0%,transparent 70%),var(--paper); color:var(--ink); font-size:18px; line-height:1.55; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { animation:none !important; } }
+  body { margin:0; background:var(--dusk); color:var(--ink); font-size:18px; line-height:1.55; }
   a { color:inherit; }
-  a:focus-visible,summary:focus-visible { outline:3px solid var(--warm); outline-offset:3px; }
+  a:focus-visible,summary:focus-visible { outline:3px solid var(--sun); outline-offset:3px; border-radius:6px; }
   img { display:block; max-width:100%; height:auto; }
-  .wrap { width:min(1180px,100%); margin:auto; padding-inline:clamp(16px,3vw,40px); }
-  .skip { position:absolute; left:16px; top:12px; padding:8px 14px; background:var(--panel); transform:translateY(-160%); }
-  .skip:focus { transform:none; }
-  header { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .brand { display:flex; align-items:center; gap:10px; font-size:26px; font-weight:700; text-decoration:none; letter-spacing:-.02em; }
-  .brand img { border-radius:10px; }
-  nav { display:flex; gap:clamp(12px,3vw,30px); font-size:16px; font-weight:600; }
-  nav a { text-decoration:none; } nav a:hover { text-decoration:underline; }
   h1,h2,h3,p { margin-top:0; }
-  h1 { font-family:Georgia,serif; font-weight:400; font-size:clamp(42px,6vw,80px); line-height:1.02; letter-spacing:-.04em; margin-bottom:16px; }
-  h1 em { color:var(--warm); }
-  h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(30px,3.6vw,48px); line-height:1.08; letter-spacing:-.03em; margin-bottom:14px; }
-  .hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(20px,5vw,70px); align-items:center; padding:clamp(22px,4vw,56px); border:1px solid var(--line); border-radius:30px; background:linear-gradient(125deg,#1b1430,#3a2350 60%,#6a3155); }
-  .lede { color:#dbe5f3; font-size:clamp(18px,2vw,21px); max-width:32em; }
-  .cta { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:22px; }
-  .store img { width:156px; height:52px; }
-  .note { color:var(--muted); font-size:15px; margin:14px 0 0; }
-  .phones { display:flex; justify-content:center; gap:16px; }
-  .ph { margin:0; width:clamp(130px,16vw,200px); padding:5px; border-radius:26px; background:#070d19; border:1px solid #5f7ea6; box-shadow:0 18px 40px #02081780; }
-  .ph img { border-radius:21px; width:100%; }
-  .ph-2 { margin-top:40px; }
-  section { padding:clamp(30px,5vw,60px) 0 0; }
-  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:clamp(16px,2vw,22px); }
-  .card h3 { margin:0 0 4px; font-size:20px; }
-  .card p { margin:0; color:var(--muted); }
-  .split { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(18px,4vw,50px); align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:clamp(18px,3.5vw,42px); }
-  .split p { color:var(--muted); max-width:56ch; }
-  .faq details { border:1px solid var(--line); border-radius:14px; background:var(--panel); margin-bottom:10px; }
-  .faq summary { cursor:pointer; padding:15px 18px; font-weight:700; }
-  .faq details p { margin:0; padding:0 18px 16px; color:var(--muted); }
-  .faq a { color:#a9d8ff; }
-  .end { text-align:center; margin:clamp(30px,5vw,60px) 0; padding:clamp(26px,5vw,54px) 16px; border-radius:26px; background:linear-gradient(125deg,#1a3256,#2c4f7c); }
-  .end .cta { justify-content:center; }
-  footer { border-top:1px solid var(--line); padding:22px 0 34px; font-size:15px; color:var(--muted); }
-  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
-  @media(max-width:820px) { .hero,.split { grid-template-columns:minmax(0,1fr); } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .phones { order:-1; } }
-  @media(max-width:520px) { .grid { grid-template-columns:minmax(0,1fr); } .ph { width:min(150px,42vw); } .brand { font-size:22px; } }
-</style>
-<style>
-  .badge { display:inline-block; padding:6px 12px; border-radius:999px; background:#ffb38a22; border:1px solid #ffb38a66; color:var(--warm); font-weight:700; font-size:15px; margin-bottom:14px; }
-  .btn { display:inline-flex; align-items:center; min-height:48px; padding:0 20px; border-radius:12px; background:var(--warm); color:#2a1526; font-weight:700; text-decoration:none; }
-  .btn:hover { filter:brightness(1.05); }
-  .bigicon { justify-self:center; width:min(220px,60%); border-radius:44px; box-shadow:0 24px 60px #0008; }
+  h1,h2,h3 { font-family:var(--display); font-weight:700; letter-spacing:-.01em; }
+  .wrap { width:min(1320px,100%); margin:auto; padding-inline:clamp(18px,4vw,56px); }
+  .skip { position:absolute; left:16px; top:12px; z-index:9; padding:8px 14px; background:var(--panel); transform:translateY(-200%); }
+  .skip:focus { transform:none; }
+
+  .top { background:radial-gradient(ellipse 55% 70% at 78% 60%,#ff8a3a2e 0%,transparent 70%),linear-gradient(#140d15,#1d1220); }
+  header { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; white-space:nowrap; font-family:var(--display); font-size:28px; font-weight:700; text-decoration:none; }
+  .brand img { border-radius:11px; }
+  nav { display:flex; align-items:center; gap:clamp(14px,2.4vw,34px); font-size:16px; font-weight:600; }
+  nav a { text-decoration:none; color:#e6d6cd; } nav a:hover { color:#fff; }
+  .btn { display:inline-flex; align-items:center; min-height:50px; padding:0 22px; border-radius:14px; background:var(--amber); color:#2a1220; font-weight:600; text-decoration:none; white-space:nowrap; }
+  .btn:hover { background:var(--sun); }
+  .short { display:none; }
+  nav .btn { min-height:42px; padding:0 16px; color:#2a1220; }
+
+  .hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(24px,5vw,80px); align-items:center; padding:clamp(24px,4vw,56px) 0 clamp(48px,7vw,100px); }
+  .soon { display:inline-flex; align-items:center; gap:10px; margin-bottom:22px; color:var(--sun); font-weight:600; font-size:16px; }
+  .soon::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 5px #ff9a4733; }
+  h1 { font-size:clamp(58px,7.4vw,116px); line-height:.9; margin-bottom:26px; }
+  h1 span { color:var(--amber); }
+  .lede { color:#ead9cf; font-size:clamp(18px,1.6vw,22px); max-width:31em; margin-bottom:30px; }
+  .cta { display:flex; flex-wrap:wrap; gap:18px 22px; align-items:center; }
+  .note { color:var(--muted); font-size:15px; margin:0; max-width:24em; }
+  .window { justify-self:center; width:min(360px,70vw); filter:drop-shadow(0 40px 70px #000a) drop-shadow(0 0 80px #ff8a3a30); }
+  .window img { width:100%; -webkit-mask-image:radial-gradient(ellipse closest-side,#000 84%,transparent 100%); mask-image:radial-gradient(ellipse closest-side,#000 84%,transparent 100%); }
+
+  /* A trip day in the app */
+  .day { padding:clamp(56px,8vw,120px) 0; background:var(--plum); }
+  .day .wrap { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(30px,6vw,90px); align-items:center; }
+  h2 { font-size:clamp(40px,4.6vw,68px); line-height:.95; margin-bottom:20px; }
+  .day p { color:var(--muted); max-width:30em; }
+  .sheet { background:#120b12; border:1px solid var(--line); border-radius:28px; padding:clamp(18px,2.4vw,30px); box-shadow:0 30px 70px #0008; }
+  .sheet-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+  .sheet-top b { font-family:var(--display); font-size:30px; font-weight:600; }
+  .sheet-top span { color:var(--muted); font-size:15px; }
+  .leg { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 16px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .leg:last-of-type { border-bottom:0; }
+  .route { font-family:var(--display); font-size:34px; font-weight:700; line-height:1; letter-spacing:.01em; }
+  .route i { font-style:normal; color:var(--muted); font-weight:500; padding:0 6px; }
+  .times { text-align:right; font-size:16px; color:var(--muted); }
+  .times s { color:#8f7a73; } .times b { color:var(--late); font-weight:600; }
+  .chips { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { padding:5px 11px; border-radius:999px; font-size:14px; font-weight:600; background:#ffffff10; color:#e9dad2; }
+  .chip.late { background:#ff5d5224; color:#ff8a80; }
+  .inbound { grid-column:1/-1; color:var(--muted); font-size:15px; }
+  .rest { margin-top:6px; padding:14px 16px; border-radius:16px; background:#ff9a4718; color:var(--sun); font-size:16px; font-weight:500; }
+  .caption { margin:14px 4px 0; color:#9b857e; font-size:14px; }
+
+  /* Features, grouped by when you need them */
+  .when { padding:clamp(56px,8vw,120px) 0; }
+  .when .lead { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px 60px; align-items:end; margin-bottom:clamp(30px,4vw,56px); }
+  .when .lead p { color:var(--muted); margin:0; max-width:32em; }
+  .cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,3vw,48px); }
+  .col h3 { font-size:26px; color:var(--amber); padding-bottom:12px; margin-bottom:0; border-bottom:2px solid var(--amber); }
+  .col dl { margin:0; }
+  .col div { padding:18px 0; border-bottom:1px solid var(--line); }
+  .col dt { font-weight:600; font-size:19px; margin-bottom:4px; }
+  .col dd { margin:0; color:var(--muted); font-size:16px; }
+
+  .faq { padding:0 0 clamp(56px,8vw,110px); }
+  .faq .wrap { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(30px,6vw,90px); align-items:start; }
+  .faq .side p { color:var(--muted); margin:18px 0 0; }
+  .faq .side a, details a { color:var(--sun); }
+  details { border-bottom:1px solid var(--line); }
+  details:first-child { border-top:1px solid var(--line); }
+  summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; padding:22px 0; font-size:21px; font-weight:600; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font-family:var(--display); font-size:28px; line-height:1; color:var(--amber); transition:transform .2s; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { margin:-6px 0 22px; color:var(--muted); max-width:44em; }
+
+  .end { position:relative; overflow:hidden; padding:clamp(60px,9vw,130px) 0; text-align:center; background:linear-gradient(180deg,var(--dusk) 0%,#3a1c2a 55%,#a4471f 88%,#ff9a47 100%); }
+  .end h2 { margin-bottom:12px; }
+  .end p { color:#f3e2d8; margin:0 auto 28px; max-width:30em; }
+  .end .btn { background:var(--ink); color:#2a1220; }
+  .end .btn:hover { background:#fff; }
+
+  footer { border-top:1px solid var(--line); padding:24px 0 36px; font-size:15px; color:var(--muted); }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  footer a { text-decoration:none; } footer a:hover { text-decoration:underline; }
+
+  @media (max-width:1000px) {
+    .hero,.day .wrap,.faq .wrap,.when .lead { grid-template-columns:minmax(0,1fr); }
+    .window { order:-1; width:min(240px,56vw); }
+    .cols { grid-template-columns:minmax(0,1fr); }
+  }
+  @media (max-width:640px) {
+    .brand { font-size:24px; } nav .btn { min-height:38px; padding:0 14px; font-size:15px; } nav .long { display:none; } nav .short { display:inline; } .window { width:min(200px,50vw); }
+    nav a:not(.btn) { display:none; }
+    .route { font-size:28px; }
+    .leg { grid-template-columns:minmax(0,1fr); } .times { text-align:left; }
+  }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a class="brand" href="/cabin/"><img src="/cabin/icon.png" alt="" width="42" height="42">Orvix Cabin</a>
-      <nav aria-label="Orvix Cabin"><a href="#features">What it does</a><a href="#faq">Questions</a><a href="/">Orvix Aero</a></nav>
-    </header>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="top">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/cabin/"><img src="/cabin/icon.png" alt="" width="44" height="44">Orvix Cabin</a>
+        <nav aria-label="Orvix Cabin">
+          <a href="#day">A trip day</a><a href="#features">What it does</a><a href="#faq">Questions</a><a href="/">Orvix Aero</a>
+          <a class="btn" href="mailto:info@orvixaero.com?subject=Tell%20me%20when%20Orvix%20Cabin%20is%20out"><span class="long">Tell me when it's out</span><span class="short">Notify me</span></a>
+        </nav>
+      </header>
 
-    <main id="main">
-      <div class="hero">
-        <div>
-          <span class="badge">Coming soon to the App Store</span>
-          <h1>Your trip, <em>live.</em></h1>
-          <p class="lede">The trip app for flight attendants. Add your schedule from a screenshot and everything else fills itself in: delays and gates in red, the plane coming in, rest under the FAA rules, layovers, and pay with your rigs.</p>
-          <div class="cta"><a class="btn" href="mailto:info@orvixaero.com?subject=Tell%20me%20when%20Orvix%20Cabin%20is%20out">Tell me when it's out</a></div>
-          <p class="note">Built by the team behind Orvix Aero, the pilot app. English and Spanish.</p>
+      <main id="main">
+        <div class="hero">
+          <div>
+            <p class="soon">Coming soon to the App Store</p>
+            <h1>Your trip, <span>live.</span> From report to release.</h1>
+            <p class="lede">The trip app for flight attendants. Add your schedule from a screenshot and the rest fills itself in: delays and gate changes in red, the plane coming in, rest under the FAA rules, layovers, and pay with your rigs.</p>
+            <div class="cta">
+              <a class="btn" href="mailto:info@orvixaero.com?subject=Tell%20me%20when%20Orvix%20Cabin%20is%20out">Tell me when it's out</a>
+              <p class="note">From the team behind Orvix Aero, the pilot app. In English and Spanish.</p>
+            </div>
+          </div>
+          <div class="window"><img src="/cabin/window.webp" width="820" height="1778" alt="Sunset over the clouds through an airplane window" fetchpriority="high"></div>
         </div>
-        <img class="bigicon" src="/cabin/icon.png" width="512" height="512" alt="The Orvix Cabin app icon">
+      </main>
+    </div>
+  </div>
+
+  <section class="day" id="day" aria-labelledby="day-title">
+    <div class="wrap">
+      <div>
+        <h2 id="day-title">Know before the crew room does</h2>
+        <p>Every leg updates on its own. When a flight is delayed or the gate moves, it turns red and your phone tells you. You also see where the plane for your next leg is coming from, and whether it's late.</p>
+        <p>At the end of the day, Orvix Cabin works out your rest under 14 CFR 121.467 and shows when you're legal again.</p>
       </div>
-
-      <section id="features" aria-labelledby="f-title">
-        <h2 id="f-title">Everything for the trip, in one place</h2>
-        <div class="grid">
-          <div class="card"><h3>Today at a glance</h3><p>Your next report, each leg with delays and gate changes in red, and the plane coming in to your flight.</p></div>
-          <div class="card"><h3>Trip alerts</h3><p>A notification when a leg is delayed, the gate changes or the inbound plane is running late.</p></div>
-          <div class="card"><h3>Duty and rest</h3><p>Your duty day and rest under the FAA flight attendant rules (14 CFR 121.467), and when you're legal again.</p></div>
-          <div class="card"><h3>Layovers</h3><p>Weather, food and errands near the hotel, your own notes for each city, and tips from other crews.</p></div>
-          <div class="card"><h3>Commute</h3><p>The last flight that gets you to base in time for report, a backup, and earlier options.</p></div>
-          <div class="card"><h3>Pay</h3><p>An estimate for the month with your hourly rate, duty rig, trip rig, minimum day and per diem.</p></div>
-          <div class="card"><h3>Crashpads</h3><p>Share a crashpad with your roommates and see who's staying which nights.</p></div>
-          <div class="card"><h3>Documents and packing</h3><p>Passport, visa and recurrent reminders, plus packing lists for domestic and international trips.</p></div>
-          <div class="card"><h3>Family</h3><p>Invite the people at home to Orvix Family so they see when you land and when you're home.</p></div>
+      <div>
+        <div class="sheet" role="img" aria-label="Example of a trip day in Orvix Cabin: two legs, the first with a 25 minute delay and a gate change shown in red, and the rest period at the end of the day">
+          <div class="sheet-top"><b>Day 2 of 3</b><span>Report 5:45 AM</span></div>
+          <div class="leg">
+            <div class="route">MIA<i>to</i>LGA</div>
+            <div class="times"><s>7:00 AM</s> <b>7:25 AM</b></div>
+            <div class="chips"><span class="chip late">Delayed 25 min</span><span class="chip late">Gate D24 → D30</span></div>
+            <div class="inbound">Your plane is coming in from Orlando, landing 6:40 AM.</div>
+          </div>
+          <div class="leg">
+            <div class="route">LGA<i>to</i>ORD</div>
+            <div class="times">1:15 PM</div>
+            <div class="chips"><span class="chip">On time</span><span class="chip">Gate C7</span></div>
+          </div>
+          <div class="rest">Release 4:05 PM · Legal again at 1:05 AM · Layover Chicago</div>
         </div>
-      </section>
+        <p class="caption">An example day. Your own trips fill in from your schedule.</p>
+      </div>
+    </div>
+  </section>
 
-      <section class="faq" id="faq" aria-labelledby="faq-title">
+  <section class="when" id="features" aria-labelledby="f-title">
+    <div class="wrap">
+      <div class="lead">
+        <h2 id="f-title">Everything for the trip, in one place</h2>
+        <p>Grouped the way your month actually goes: getting to base, working the trip, and everything after you block in.</p>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <h3>Before you report</h3>
+          <dl>
+            <div><dt>Commute</dt><dd>The last flight that gets you to base in time for report, a backup, and earlier options.</dd></div>
+            <div><dt>Crashpads</dt><dd>Share a crashpad with your roommates and see who's staying which nights.</dd></div>
+            <div><dt>Documents and packing</dt><dd>Passport, visa and recurrent reminders, plus packing lists for domestic and international trips.</dd></div>
+          </dl>
+        </div>
+        <div class="col">
+          <h3>On the trip</h3>
+          <dl>
+            <div><dt>Today at a glance</dt><dd>Your next report and each leg, with the plane coming in to your flight.</dd></div>
+            <div><dt>Trip alerts</dt><dd>A notification when a leg is delayed, the gate changes or the inbound plane is running late.</dd></div>
+            <div><dt>Duty and rest</dt><dd>Your duty day and rest under the FAA flight attendant rules, and when you're legal again.</dd></div>
+          </dl>
+        </div>
+        <div class="col">
+          <h3>After you block in</h3>
+          <dl>
+            <div><dt>Layovers</dt><dd>Weather, food and errands near the hotel, your own notes for each city, and tips from other crews.</dd></div>
+            <div><dt>Pay</dt><dd>An estimate for the month with your hourly rate, duty rig, trip rig, minimum day and per diem.</dd></div>
+            <div><dt>Family</dt><dd>Invite the people at home to <a href="/family/" style="color:var(--sun)">Orvix Family</a> so they see when you land and when you're home.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="side">
         <h2 id="faq-title">Questions</h2>
-        <details><summary>When is it coming out?</summary><p>Orvix Cabin is in testing now. Send us an email with the button above and we'll let you know the day it's on the App Store.</p></details>
+        <p>Something else? Email <a href="mailto:info@orvixaero.com">info@orvixaero.com</a> and the Orvix team will get back to you.</p>
+      </div>
+      <div>
+        <details><summary>When is it coming out?</summary><p>Orvix Cabin is in testing now. Tap "Tell me when it's out" and we'll email you the day it's on the App Store.</p></details>
         <details><summary>Is my information private?</summary><p>Documents, expenses, pay rates and packing stay on your phone. No ads, and we never sell your information. See the <a href="/privacy.html#cabin">privacy policy</a>.</p></details>
         <details><summary>Does it show airline-internal data?</summary><p>No. Orvix Cabin never shows seat loads, standby lists or crew lists.</p></details>
-      </section>
-
-      <div class="end">
-        <h2>Be first to know</h2>
-        <div class="cta"><a class="btn" href="mailto:info@orvixaero.com?subject=Tell%20me%20when%20Orvix%20Cabin%20is%20out">Tell me when it's out</a></div>
       </div>
-    </main>
+    </div>
+  </section>
+
+  <div class="end">
+    <div class="wrap">
+      <h2>Be first to know</h2>
+      <p>We'll send one email the day Orvix Cabin is on the App Store.</p>
+      <a class="btn" href="mailto:info@orvixaero.com?subject=Tell%20me%20when%20Orvix%20Cabin%20is%20out">Tell me when it's out</a>
+    </div>
   </div>
+
   <footer>
-    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> · <a href="/privacy.html#cabin">Privacy</a> · <a href="/terms.html">Terms</a></span></div>
+    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> &nbsp; <a href="/privacy.html#cabin">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></span></div>
   </footer>
 <script>try{var m=new URLSearchParams(location.search).get("me");if(m==="1")localStorage.setItem("orvix.me","1");if(m==="0")localStorage.removeItem("orvix.me");if(!localStorage.getItem("orvix.me")&&!/^(localhost|127\.)/.test(location.hostname)){var q=new URLSearchParams(location.search);fetch("https://uxnjglagrrprnsliyaed.supabase.co/functions/v1/site-hit",{method:"POST",keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,utm:{source:q.get("utm_source")||"",medium:q.get("utm_medium")||"",campaign:q.get("utm_campaign")||""}})}).catch(function(){})}}catch(e){}</script>
 </body>

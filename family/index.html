@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1424">
+<meta name="theme-color" content="#0a1630">
 <title>Orvix Family: Your pilot's trips, live</title>
 <meta name="description" content="Orvix Family shows the families of pilots where their pilot is, when they land and when they'll be home: live flight map, landing alerts, family chat and pickups. Free on the App Store.">
 <link rel="canonical" href="https://orvixaero.com/family/">
@@ -18,120 +18,237 @@
 <meta property="og:image" content="https://orvixaero.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Orvix Family","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://apps.apple.com/app/id6825642968","publisher":{"@type":"Organization","name":"Orvix Studios LLC"}}</script>
 <style>
-  :root { color-scheme:dark; --paper:#0b1424; --panel:#13213a; --ink:#f3f6fb; --muted:#b7c5d8; --line:#2f4566; --warm:#ffcf9a; font-family:Barlow,system-ui,sans-serif; }
+  :root {
+    color-scheme:dark;
+    --night:#0a1630; --deep:#060e20; --panel:#112349; --line:#24396a;
+    --ink:#f4f6fb; --muted:#a9b6cf; --orange:#f97316; --glow:#ff9a3d; --bezel:#e9edf5;
+    --display:"Barlow Condensed","Arial Narrow","DejaVu Sans Condensed",system-ui,sans-serif;
+    font-family:Barlow,system-ui,sans-serif;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:radial-gradient(ellipse 70% 40% at 80% 0%,#2a3f66 0%,transparent 70%),var(--paper); color:var(--ink); font-size:18px; line-height:1.55; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before { animation:none !important; } }
+  body { margin:0; background:var(--deep); color:var(--ink); font-size:18px; line-height:1.55; }
   a { color:inherit; }
-  a:focus-visible,summary:focus-visible { outline:3px solid var(--warm); outline-offset:3px; }
+  a:focus-visible,summary:focus-visible { outline:3px solid var(--glow); outline-offset:3px; border-radius:6px; }
   img { display:block; max-width:100%; height:auto; }
-  .wrap { width:min(1180px,100%); margin:auto; padding-inline:clamp(16px,3vw,40px); }
-  .skip { position:absolute; left:16px; top:12px; padding:8px 14px; background:var(--panel); transform:translateY(-160%); }
-  .skip:focus { transform:none; }
-  header { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-  .brand { display:flex; align-items:center; gap:10px; font-size:26px; font-weight:700; text-decoration:none; letter-spacing:-.02em; }
-  .brand img { border-radius:10px; }
-  nav { display:flex; gap:clamp(12px,3vw,30px); font-size:16px; font-weight:600; }
-  nav a { text-decoration:none; } nav a:hover { text-decoration:underline; }
   h1,h2,h3,p { margin-top:0; }
-  h1 { font-family:Georgia,serif; font-weight:400; font-size:clamp(42px,6vw,80px); line-height:1.02; letter-spacing:-.04em; margin-bottom:16px; }
-  h1 em { color:var(--warm); }
-  h2 { font-family:Georgia,serif; font-weight:400; font-size:clamp(30px,3.6vw,48px); line-height:1.08; letter-spacing:-.03em; margin-bottom:14px; }
-  .hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(20px,5vw,70px); align-items:center; padding:clamp(22px,4vw,56px); border:1px solid var(--line); border-radius:30px; background:linear-gradient(125deg,#0e1b33,#1a3256 60%,#2c4f7c); }
-  .lede { color:#dbe5f3; font-size:clamp(18px,2vw,21px); max-width:32em; }
-  .cta { display:flex; flex-wrap:wrap; gap:16px; align-items:center; margin-top:22px; }
-  .store img { width:156px; height:52px; }
-  .note { color:var(--muted); font-size:15px; margin:14px 0 0; }
-  .phones { display:flex; justify-content:center; gap:16px; }
-  .ph { margin:0; width:clamp(130px,16vw,200px); padding:5px; border-radius:26px; background:#070d19; border:1px solid #5f7ea6; box-shadow:0 18px 40px #02081780; }
-  .ph img { border-radius:21px; width:100%; }
-  .ph-2 { margin-top:40px; }
-  section { padding:clamp(30px,5vw,60px) 0 0; }
-  .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:clamp(16px,2vw,22px); }
-  .card h3 { margin:0 0 4px; font-size:20px; }
-  .card p { margin:0; color:var(--muted); }
-  .split { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(18px,4vw,50px); align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:clamp(18px,3.5vw,42px); }
-  .split p { color:var(--muted); max-width:56ch; }
-  .faq details { border:1px solid var(--line); border-radius:14px; background:var(--panel); margin-bottom:10px; }
-  .faq summary { cursor:pointer; padding:15px 18px; font-weight:700; }
-  .faq details p { margin:0; padding:0 18px 16px; color:var(--muted); }
-  .faq a { color:#a9d8ff; }
-  .end { text-align:center; margin:clamp(30px,5vw,60px) 0; padding:clamp(26px,5vw,54px) 16px; border-radius:26px; background:linear-gradient(125deg,#1a3256,#2c4f7c); }
-  .end .cta { justify-content:center; }
-  footer { border-top:1px solid var(--line); padding:22px 0 34px; font-size:15px; color:var(--muted); }
-  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
-  @media(max-width:820px) { .hero,.split { grid-template-columns:minmax(0,1fr); } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .phones { order:-1; } }
-  @media(max-width:520px) { .grid { grid-template-columns:minmax(0,1fr); } .ph { width:min(150px,42vw); } .brand { font-size:22px; } }
+  h1,h2,h3 { font-family:var(--display); font-weight:700; letter-spacing:-.01em; }
+  .wrap { width:min(1320px,100%); margin:auto; padding-inline:clamp(18px,4vw,56px); }
+  .skip { position:absolute; left:16px; top:12px; z-index:9; padding:8px 14px; background:var(--panel); transform:translateY(-200%); }
+  .skip:focus { transform:none; }
+
+  /* Night sky: the app's own home-screen backdrop */
+  .sky { position:relative; overflow:hidden; background:
+      radial-gradient(ellipse 60% 45% at 50% 108%,#ff8a2a55 0%,#ff8a2a14 45%,transparent 70%),
+      linear-gradient(#0a1630 0%,#0d1d3f 70%,#13254d 100%); }
+  .sky::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.7; background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 62%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 41% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 58% 34%,#fff 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 73% 14%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 86% 48%,#fff 50%,transparent 51%),
+      radial-gradient(1.2px 1.2px at 94% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 78%,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 51% 71%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 66% 82%,#fff 50%,transparent 51%); }
+
+  header { position:relative; z-index:2; min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; white-space:nowrap; font-family:var(--display); font-size:28px; font-weight:700; text-decoration:none; }
+  .brand img { border-radius:11px; }
+  nav { display:flex; align-items:center; gap:clamp(14px,2.4vw,34px); font-size:16px; font-weight:600; }
+  nav a { text-decoration:none; color:#d7def0; } nav a:hover { color:#fff; }
+  nav .store img { width:120px; height:40px; }
+
+  .hero { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:clamp(24px,5vw,80px); align-items:center; padding:clamp(24px,5vw,72px) 0 clamp(40px,7vw,110px); }
+  h1 { font-size:clamp(56px,7vw,108px); line-height:.9; text-transform:none; margin-bottom:26px; }
+  h1 span { display:block; color:var(--glow); }
+  .lede { color:#d4dcec; font-size:clamp(18px,1.6vw,22px); max-width:31em; margin-bottom:30px; }
+  .cta { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+  .store img { width:168px; height:56px; }
+  .note { color:var(--muted); font-size:15px; max-width:22em; margin:0; }
+
+  .stage { position:relative; justify-self:center; width:min(100%,520px); display:flex; justify-content:center; }
+  .phone { margin:0; width:min(330px,64vw); padding:7px; border-radius:42px; background:#050a16; border:1px solid #42597f; box-shadow:0 40px 90px #01061299,0 0 0 1px #ffffff0d inset; }
+  .phone img { border-radius:35px; width:100%; }
+  .toast { position:absolute; left:0; display:flex; gap:12px; align-items:center; width:min(310px,80%); padding:12px 16px 12px 12px; border-radius:20px; background:#1b2b52e6; border:1px solid #ffffff1f; backdrop-filter:blur(14px); box-shadow:0 18px 40px #0007; font-size:15px; line-height:1.3; }
+  .toast img { width:38px; height:38px; border-radius:9px; flex:none; }
+  .toast b { display:block; font-weight:600; }
+  .toast small { color:var(--muted); font-size:13px; }
+  .t1 { top:14%; left:-8%; } .t2 { top:30%; left:-16%; }
+  .t2 { animation:drop .7s .9s both cubic-bezier(.2,.8,.2,1); }
+  @keyframes drop { from { opacity:0; transform:translateY(-14px) scale(.96); } }
+
+  /* The trip, seen from home */
+  .trip { padding:clamp(56px,8vw,120px) 0; background:var(--night); }
+  .head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px 60px; align-items:end; margin-bottom:clamp(36px,5vw,64px); }
+  h2 { font-size:clamp(40px,4.6vw,68px); line-height:.95; margin-bottom:0; }
+  .head p { color:var(--muted); margin:0; max-width:34em; }
+  .route { position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(16px,2vw,32px); list-style:none; margin:0; padding:0; }
+  .routebox { position:relative; }
+  .routebox svg { position:absolute; left:0; top:-6px; width:100%; height:60px; overflow:visible; }
+  .route li { position:relative; padding-top:78px; }
+  .route li::before { content:""; position:absolute; top:var(--y,36px); left:0; width:16px; height:16px; border-radius:50%; background:var(--deep); border:3px solid var(--glow); }
+  .route li:last-child::before { background:var(--glow); box-shadow:0 0 0 6px #ff9a3d33; }
+  .route .when { font-family:var(--display); font-size:15px; font-weight:600; letter-spacing:.04em; color:var(--glow); margin-bottom:6px; }
+  .route h3 { font-size:28px; line-height:1; margin-bottom:10px; }
+  .route p { color:var(--muted); font-size:16px; margin:0; }
+  .route q { color:var(--ink); quotes:"\201C" "\201D"; }
+
+  /* Whole family */
+  .fam { padding:clamp(56px,8vw,120px) 0; background:linear-gradient(var(--night),var(--deep)); }
+  .fam .wrap { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(30px,6vw,90px); align-items:center; }
+  .fam h2 { margin-bottom:20px; }
+  .list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+  .list li { display:grid; grid-template-columns:200px minmax(0,1fr); gap:20px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .list b { font-family:var(--display); font-size:22px; font-weight:600; line-height:1.15; }
+  .list span { color:var(--muted); font-size:16px; }
+  .trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.6vw,22px); align-items:start; }
+  .trio .phone { width:100%; border-radius:32px; padding:5px; }
+  .trio .phone img { border-radius:27px; }
+  .trio .phone:nth-child(2) { margin-top:70px; } .trio .phone:nth-child(3) { margin-top:22px; }
+
+  /* Questions */
+  .faq { padding:clamp(56px,8vw,110px) 0; }
+  .faq .wrap { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(30px,6vw,90px); align-items:start; }
+  .faq .side p { color:var(--muted); margin:18px 0 0; }
+  .faq .side a { color:#ffc28a; }
+  details { border-bottom:1px solid var(--line); }
+  details:first-child { border-top:1px solid var(--line); }
+  summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; padding:22px 0; font-size:21px; font-weight:600; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font-family:var(--display); font-size:28px; line-height:1; color:var(--glow); transition:transform .2s; }
+  details[open] summary::after { transform:rotate(45deg); }
+  details p { margin:-6px 0 22px; color:var(--muted); max-width:44em; }
+  details a { color:#ffc28a; }
+
+  /* Closing: the app's airplane window */
+  .end { padding:0 0 clamp(56px,8vw,110px); }
+  .window { margin:auto; width:min(980px,100%); border-radius:200px; padding:16px; background:var(--bezel); box-shadow:0 30px 80px #0009; }
+  .pane { border-radius:184px; padding:clamp(48px,7vw,90px) 24px; text-align:center; background:linear-gradient(#0c1a38 0%,#22305a 42%,#c8571a 78%,#ff9a3d 100%); }
+  .pane h2 { margin-bottom:12px; }
+  .pane p { color:#e7ecf6; margin:0 auto 26px; max-width:30em; }
+  .pane .cta { justify-content:center; }
+
+  footer { border-top:1px solid var(--line); padding:24px 0 36px; font-size:15px; color:var(--muted); }
+  footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  footer a { text-decoration:none; } footer a:hover { text-decoration:underline; }
+
+  @media (max-width:1000px) {
+    .hero,.fam .wrap,.faq .wrap,.head { grid-template-columns:minmax(0,1fr); }
+    .stage { order:-1; }
+    .route { grid-template-columns:minmax(0,1fr); gap:0; padding-left:34px; border-left:2px dashed #ff9a3d88; margin-left:7px; }
+    .routebox svg { display:none; }
+    .route li { padding:0 0 30px; } .route li::before { top:4px; left:-44px; }
+  }
+  @media (max-width:640px) {
+    .brand { font-size:24px; } nav .store img { width:105px; height:35px; }
+    nav a:not(.store) { display:none; }
+    .toast { width:250px; font-size:14px; } .t1 { top:8%; left:-2%; } .t2 { top:24%; left:4%; }
+    .list li { grid-template-columns:minmax(0,1fr); gap:2px; }
+    .trio .phone:nth-child(2) { margin-top:34px; } .trio .phone:nth-child(3) { margin-top:10px; }
+    .window { border-radius:60px; padding:10px; } .pane { border-radius:50px; }
+  }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <a class="skip" href="#main">Skip to content</a>
-    <header>
-      <a class="brand" href="/family/"><img src="/family/icon.png" alt="" width="42" height="42">Orvix Family</a>
-      <nav aria-label="Orvix Family"><a href="#features">What it does</a><a href="#faq">Questions</a><a href="/">Orvix Aero</a></nav>
-    </header>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sky">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="/family/"><img src="/family/icon.png" alt="" width="44" height="44">Orvix Family</a>
+        <nav aria-label="Orvix Family">
+          <a href="#trip">How it works</a><a href="#family">For the kids</a><a href="#faq">Questions</a><a href="/">Orvix Aero</a>
+          <a class="store" href="https://apps.apple.com/app/id6825642968"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="120" height="40" alt="Download Orvix Family on the App Store"></a>
+        </nav>
+      </header>
 
-    <main id="main">
-      <div class="hero">
-        <div>
-          <h1>Your pilot's trips, <em>live.</em></h1>
-          <p class="lede">Know where your pilot is, when they land and when they'll be home. A live flight map, landing alerts, family chat with voice notes, and pickups, shared by your pilot.</p>
-          <div class="cta">
-            <a class="store" href="https://apps.apple.com/app/id6825642968"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download Orvix Family on the App Store"></a>
-          </div>
-          <p class="note">Free, no ads. You join with an invite code from a pilot who uses Orvix Aero.</p>
-        </div>
-        <div class="phones">
-          <figure class="ph"><img src="/shots/family-home.webp" width="620" height="1347" alt="Orvix Family home screen showing where the pilot is today" fetchpriority="high"></figure>
-          <figure class="ph ph-2"><img src="/shots/family-pickup.webp" width="620" height="1347" alt="A pickup in Orvix Family with directions to Arrivals" loading="lazy"></figure>
-        </div>
-      </div>
-
-      <section id="features" aria-labelledby="f-title">
-        <h2 id="f-title">Everything the family asks, answered</h2>
-        <div class="grid">
-          <div class="card"><h3>Today at a glance</h3><p>Flying, working, on a layover or home, with a countdown to the next trip.</p></div>
-          <div class="card"><h3>Live flight map</h3><p>Where the plane is right now, its altitude and speed, and the path flown so far.</p></div>
-          <div class="card"><h3>Landing alerts</h3><p>"Lands in 30 minutes," "Landed safely in Dallas," running late, and made the commute.</p></div>
-          <div class="card"><h3>Trip calendar</h3><p>Every trip, training day and layover city, plus your own family events so your pilot sees them too.</p></div>
-          <div class="card"><h3>Family chat</h3><p>Messages, trip photos and voice notes, just between you and your pilot.</p></div>
-          <div class="card"><h3>Pickups</h3><p>Tap "I'm on my way" for directions to Arrivals. Your pilot sees when you'll get there.</p></div>
-        </div>
-      </section>
-
-      <section aria-labelledby="fun-title">
-        <div class="split">
+      <main id="main">
+        <div class="hero">
           <div>
-            <h2 id="fun-title">Made for the whole family</h2>
-            <p>Guess the landing time, play trivia, keep a wish list for souvenirs, and collect a passport of every city they've stayed in, with trip stories and a year in review.</p>
-            <p>Kids' mode gives little ones a simple, big-picture screen, locked by a parent. A Home Screen widget and Live Activity show where your pilot is without opening the app.</p>
+            <h1>Know when they land. <span>Know when they're home.</span></h1>
+            <p class="lede">Orvix Family shows you where your pilot is right now: flying, working, on a layover or home. Live flight map, landing alerts, family chat and pickups, all shared by your pilot.</p>
+            <div class="cta">
+              <a class="store" href="https://apps.apple.com/app/id6825642968"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="168" height="56" alt="Download Orvix Family on the App Store"></a>
+              <p class="note">Free, no ads. Join with an invite code from a pilot who uses Orvix Aero.</p>
+            </div>
           </div>
-          <div class="phones">
-            <figure class="ph"><img src="/shots/family-wish.webp" width="620" height="1347" alt="A family wish list for souvenirs in Orvix Family" loading="lazy"></figure>
+          <div class="stage">
+            <figure class="phone"><img src="/shots/family-home.webp" width="620" height="1347" alt="Orvix Family home screen: the pilot is home, next trip tomorrow" fetchpriority="high"></figure>
+            <div class="toast t1" aria-hidden="true"><img src="/family/icon.png" alt=""><div><b>Lands in 30 minutes</b><small>Orvix Family</small></div></div>
+            <div class="toast t2" aria-hidden="true"><img src="/family/icon.png" alt=""><div><b>Landed safely in Dallas</b><small>Orvix Family · now</small></div></div>
           </div>
         </div>
-      </section>
+      </main>
+    </div>
+  </div>
 
-      <section class="faq" id="faq" aria-labelledby="faq-title">
+  <section class="trip" id="trip" aria-labelledby="trip-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="trip-title">One trip, followed from home</h2>
+        <p>Your pilot adds the schedule once in Orvix Aero. From then on, Orvix Family keeps up with every leg on its own, so you never have to text "did you land yet?"</p>
+      </div>
+      <div class="routebox">
+        <svg viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 52 C 250 12, 750 12, 992 52" fill="none" stroke="#ff9a3d" stroke-opacity=".55" stroke-width="2" stroke-dasharray="6 8" vector-effect="non-scaling-stroke"/></svg>
+        <ol class="route">
+        <li style="--y:38px"><div class="when">Before the trip</div><h3>Trip calendar</h3><p>Every trip, training day and layover city, with a countdown. Add your own events so your pilot sees them too.</p></li>
+        <li style="--y:17px"><div class="when">Wheels up</div><h3>Live flight map</h3><p>Where the plane is right now, its altitude and speed, and the path flown so far.</p></li>
+        <li style="--y:9px"><div class="when">Almost there</div><h3>Landing alerts</h3><p><q>Lands in 30 minutes,</q> <q>Landed safely,</q> running late, and made the commute.</p></li>
+        <li style="--y:10px"><div class="when">On the layover</div><h3>Family chat</h3><p>Messages, trip photos and voice notes, and a goodnight from wherever they are.</p></li>
+        <li style="--y:19px"><div class="when">Coming home</div><h3>Pickups</h3><p>Tap <q>I'm on my way</q> for directions to Arrivals. Your pilot sees when you'll get there.</p></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="fam" id="family" aria-labelledby="fam-title">
+    <div class="wrap">
+      <div>
+        <h2 id="fam-title">Made for the whole family</h2>
+        <ul class="list">
+          <li><b>Guess the landing</b><span>Everyone picks a touchdown time. Closest guess wins.</span></li>
+          <li><b>Passport</b><span>Collect every city they stay in, with trip stories.</span></li>
+          <li><b>Wish list</b><span>Souvenir requests your pilot sees before the layover.</span></li>
+          <li><b>Year in review</b><span>The miles, cities and trips you followed together.</span></li>
+          <li><b>Kids' mode</b><span>A simple, big-picture screen for little ones, locked by a parent.</span></li>
+          <li><b>Widget and Live Activity</b><span>See where your pilot is without opening the app.</span></li>
+        </ul>
+      </div>
+      <div class="trio">
+        <figure class="phone"><img src="/shots/family-wish.webp" width="620" height="1347" alt="A family wish list for souvenirs" loading="lazy"></figure>
+        <figure class="phone"><img src="/shots/family-pickup.webp" width="620" height="1347" alt="A pickup with directions to Arrivals" loading="lazy"></figure>
+        <figure class="phone"><img src="/shots/family-year.webp" width="620" height="1347" alt="The family's year in review" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="side">
         <h2 id="faq-title">Questions</h2>
+        <p>Something else? Email <a href="mailto:info@orvixaero.com">info@orvixaero.com</a> and the Orvix team will get back to you.</p>
+      </div>
+      <div>
         <details><summary>How do I join?</summary><p>Your pilot invites you from Orvix Aero and sends you a code. Download Orvix Family, enter the code, and you're in.</p></details>
         <details><summary>Is it free?</summary><p>Yes. Orvix Family is free with no ads. Live flights, landing alerts and pickups need your pilot to have Orvix Aero Pro; the calendar and chat are free for everyone.</p></details>
         <details><summary>What can my pilot control?</summary><p>Your pilot decides who joins and how much each person sees, and can pause sharing any day.</p></details>
         <details><summary>Is my location shared?</summary><p>Only during a pickup you start with "I'm on my way". It stops when you tap "Got them". See the <a href="/privacy.html#family">privacy policy</a>.</p></details>
-      </section>
-
-      <div class="end">
-        <h2>Bring the family along</h2>
-        <div class="cta"><a class="store" href="https://apps.apple.com/app/id6825642968"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="156" height="52" alt="Download Orvix Family on the App Store"></a></div>
       </div>
-    </main>
+    </div>
+  </section>
+
+  <div class="end">
+    <div class="wrap">
+      <div class="window"><div class="pane">
+        <h2>Bring the family along</h2>
+        <p>Free on iPhone. Your pilot sends the invite.</p>
+        <div class="cta"><a class="store" href="https://apps.apple.com/app/id6825642968"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="168" height="56" alt="Download Orvix Family on the App Store"></a></div>
+      </div></div>
+    </div>
   </div>
+
   <footer>
-    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> · <a href="/privacy.html#family">Privacy</a> · <a href="/terms.html">Terms</a></span></div>
+    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> &nbsp; <a href="/privacy.html#family">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></span></div>
   </footer>
 <script>try{var m=new URLSearchParams(location.search).get("me");if(m==="1")localStorage.setItem("orvix.me","1");if(m==="0")localStorage.removeItem("orvix.me");if(!localStorage.getItem("orvix.me")&&!/^(localhost|127\.)/.test(location.hostname)){var q=new URLSearchParams(location.search);fetch("https://uxnjglagrrprnsliyaed.supabase.co/functions/v1/site-hit",{method:"POST",keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,utm:{source:q.get("utm_source")||"",medium:q.get("utm_medium")||"",campaign:q.get("utm_campaign")||""}})}).catch(function(){})}}catch(e){}</script>
 </body>
