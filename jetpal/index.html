@@ -20,6 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Jetpal: your flight, in plain words">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jetpal: Flight Tracker">
+<meta name="twitter:description" content="Your flight in plain words, plus games for the flight. Free on the App Store.">
 <meta name="twitter:image" content="https://orvixaero.com/jetpal/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +156,9 @@
   footer { border-top:1px solid var(--line); padding:24px 0 36px; font-size:15px; color:var(--muted); }
   footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
   footer a { text-decoration:none; } footer a:hover { text-decoration:underline; }
+  footer .more-orvix { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:8px 18px; font-size:14px; }
+  .more-orvix span { color:var(--muted); }
+  .more-orvix a { color:#d6e2f3; }
 
   @media (max-width:1000px) {
     .hero,.intro,.ch,.ch.rev,.plans,.faq .wrap { grid-template-columns:minmax(0,1fr); }
@@ -163,7 +168,8 @@
     .top::before { background:linear-gradient(#080f22cc,#080f22f2 55%,#080f22); }
   }
   @media (max-width:640px) {
-    nav a:not(.store) { display:none; } nav .store img { width:105px; height:35px; } .brand { font-size:24px; }
+    .top nav a:not(.store) { display:none; } .top nav .store img { width:105px; height:35px; } .brand { font-size:24px; }
+    .more-orvix a { display:inline; }
     .pass { grid-template-columns:minmax(0,1fr); } .pass::before,.pass::after { display:none; }
     .pass-stub { border-left:0; border-top:2px dashed #c9c0ad; grid-auto-flow:column; justify-content:start; align-items:baseline; gap:10px; padding:12px 20px; }
     .art .ph { width:120px; } .pair .ph { width:44vw; }
@@ -337,6 +343,12 @@
 
   <footer>
     <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> &nbsp; <a href="/privacy.html#flyday">Privacy</a> &nbsp; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></span></div>
+    <nav class="wrap more-orvix" aria-label="More from Orvix Studios">
+      <span>More from Orvix Studios</span>
+      <a href="/">Orvix Aero</a>
+      <a href="/family/">Orvix Family</a>
+      <a href="/cabin/">Orvix Cabin</a>
+    </nav>
   </footer>
 <script>
   (function(){

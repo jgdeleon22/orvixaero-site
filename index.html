@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06101C">
 <title>Orvix Aero: Pilot Logbook, FAR 117 and Schedule App for Airline Pilots</title>
-<meta name="description" content="Orvix Aero is the pilot logbook app built by airline pilots: automatic logbook, FAR 117 duty and rest, schedule from a screenshot, training and checks, a daily trip Briefing with FAA delays, 8710/IACRA reports, D-ATIS and commuter flights. iPhone, web and Windows.">
+<meta name="description" content="Orvix Aero is the pilot logbook for airline crews: automatic logbook, FAR 117, schedule from a screenshot, and a daily Briefing. iPhone, web and Windows.">
 
 <link rel="canonical" href="https://orvixaero.com/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -293,6 +293,19 @@
   @media (max-width: 600px) { footer .wrap { flex-direction: column; align-items: flex-start; } footer nav { gap: 12px 22px; } }
   footer a { color: var(--ink-2); text-decoration: none; }
   footer a:hover { color: var(--ink); }
+  /* ---- Companion apps from Orvix Studios ---- */
+  #apps { padding-block: clamp(56px, 6vw, 96px); }
+  #apps .head { margin-bottom: 36px; }
+  #apps h2 { font-size: clamp(36px, 3.6vw, 64px); }
+  .app-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .app-card { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: start; padding: 22px 22px 24px; }
+  .app-card img { width: 52px; height: 52px; border-radius: 13px; }
+  .app-card h3 { font-size: 28px; margin-bottom: 6px; }
+  .app-card p { color: var(--ink-2); font-size: 16px; line-height: 1.45; }
+  .app-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; font-weight: 600; }
+  .app-links a { color: var(--orange-2); text-decoration: none; }
+  .app-links a:hover { color: var(--ink); }
+  @media (max-width: 900px) { .app-cards { grid-template-columns: 1fr; } }
   /* ---- Shorter page (v2) ---- */
   section { padding: clamp(64px, 7vw, 112px) 0; }
   .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -610,12 +623,53 @@
         </div>
       </div>
     </section>
+
+    <section id="apps" class="alt" aria-labelledby="apps-title">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker">Orvix Studios</p>
+            <h2 id="apps-title">More from the Orvix app family.</h2>
+          </div>
+          <p class="lede">Companion apps for the people at home, travelers, and flight attendants.</p>
+        </div>
+        <div class="app-cards">
+          <article class="glass app-card">
+            <img src="family/icon.png" alt="" width="52" height="52">
+            <div>
+              <h3>Orvix Family</h3>
+              <p>Know when they land. Know when they're home.</p>
+              <p class="app-links"><a href="/family/">See Orvix Family</a></p>
+            </div>
+          </article>
+          <article class="glass app-card">
+            <img src="jetpal/icon.png" alt="" width="52" height="52">
+            <div>
+              <h3>Jetpal</h3>
+              <p>Your flight in plain words, plus games that play offline in the air.</p>
+              <p class="app-links"><a href="/jetpal/">See Jetpal</a> <a href="https://apps.apple.com/app/jetpal-flight-tracker/id6840188524">App Store</a></p>
+            </div>
+          </article>
+          <article class="glass app-card">
+            <img src="cabin/icon.png" alt="" width="52" height="52">
+            <div>
+              <h3>Orvix Cabin</h3>
+              <p>The trip app for flight attendants. Coming soon to the App Store.</p>
+              <p class="app-links"><a href="/cabin/">See Orvix Cabin</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="wrap">
       <a class="brand" href="/"><img src="logo-light.png" alt="Orvix Aero" width="53" height="44"></a><span>© 2026 Orvix Studios LLC</span>
       <nav aria-label="Footer">
+        <a href="/family/">Orvix Family</a>
+        <a href="/jetpal/">Jetpal</a>
+        <a href="/cabin/">Orvix Cabin</a>
         <a href="mailto:info@orvixaero.com">info@orvixaero.com</a>
         <a href="https://www.facebook.com/profile.php?id=61595560295276" rel="noopener" target="_blank">Facebook</a>
         <a href="/app/">Log in</a>
