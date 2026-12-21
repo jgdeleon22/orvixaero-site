@@ -7,7 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pilot flight time — Orvix Aero</title>
+<title>Shared Pilot Flight Time from Orvix Aero</title>
+<meta name="description" content="This page shows pilot flight time shared from an Orvix Aero logbook. It opens only from a private link the pilot sends, and it is not a public profile.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://orvixaero.com/#organization","name":"Orvix Studios","legalName":"Orvix Studios LLC","alternateName":"Orvix Aero","url":"https://orvixaero.com/","logo":"https://orvixaero.com/icon.png","email":"info@orvixaero.com","sameAs":["https://x.com/OrvixTeam","https://www.facebook.com/profile.php?id=61595560295276","https://www.reddit.com/user/OrvixTeam/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,9 +17,9 @@
   :root { --ink: #0A3341; --ink-2: #4E6670; --rule: #DCE3E7; --paper: #F6F7F8; --orange-ink: #B4500F; --focus: #F76E19; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Barlow", system-ui, sans-serif; font-size: 17px; line-height: 1.5; }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--rule); background: #fff; }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--rule); background: #fff; }
   header img { height: 40px; width: auto; display: block; }
-  header .note { color: var(--ink-2); font-size: 14px; }
+  header .note { color: var(--ink-2); font-size: 14px; flex: 1 1 180px; }
   button { font: 600 15px "Barlow", system-ui, sans-serif; color: #fff; background: var(--ink); border: 0; border-radius: 10px; padding: 10px 16px; cursor: pointer; }
   button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   iframe { display: block; width: 100%; border: 0; background: #fff; min-height: calc(100vh - 70px); }
@@ -29,7 +31,7 @@
 <body>
 <header>
   <a href="/"><img src="logo.png" alt="Orvix Aero"></a>
-  <span class="note">Shared by the pilot from their Orvix Aero logbook</span>
+  <span class="note">This page shows flight time shared from an Orvix Aero logbook. <a href="/sign.html">Instructor signature</a> · <a href="/privacy.html">Privacy</a></span>
   <button id="print" hidden>Print or save PDF</button>
 </header>
 <div id="out"><p class="msg">Loading…</p></div>

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#140d15">
-<title>Orvix Cabin: Flight attendant trips, live</title>
-<meta name="description" content="Orvix Cabin is the trip app for flight attendants: delays and gates in red, the plane coming in, rest under the FAA rules, layovers, pay with your rigs, crashpads and commuting. Coming soon to the App Store.">
+<title>Orvix Cabin: Flight Attendant Trip Companion</title>
+<meta name="description" content="Orvix Cabin is the trip app for flight attendants: delays, gates, inbound planes, FAA rest, layovers, pay, and commuting. Coming soon to the App Store.">
 <link rel="canonical" href="https://orvixaero.com/cabin/">
 <link rel="icon" href="/cabin/icon.png">
 <link rel="apple-touch-icon" href="/cabin/icon.png">
@@ -22,6 +22,8 @@
 <meta name="twitter:title" content="Orvix Cabin: flight attendant trips, live">
 <meta name="twitter:description" content="The trip app for flight attendants. Coming soon to the App Store.">
 <meta name="twitter:image" content="https://orvixaero.com/cabin/share.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://orvixaero.com/#organization","name":"Orvix Studios","legalName":"Orvix Studios LLC","alternateName":"Orvix Aero","url":"https://orvixaero.com/","logo":"https://orvixaero.com/icon.png","email":"info@orvixaero.com","sameAs":["https://x.com/OrvixTeam","https://www.facebook.com/profile.php?id=61595560295276","https://www.reddit.com/user/OrvixTeam/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Orvix Cabin","applicationCategory":"LifestyleApplication","operatingSystem":"iOS","url":"https://orvixaero.com/cabin/","description":"Orvix Cabin is the trip app for flight attendants: delays, gates, the plane coming in, FAA rest, layovers, pay, crashpads, and commuting. Coming soon to the App Store.","publisher":{"@id":"https://orvixaero.com/#organization"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -122,6 +124,7 @@
   footer { border-top:1px solid var(--line); padding:24px 0 36px; font-size:15px; color:var(--muted); }
   footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
   footer a { text-decoration:none; } footer a:hover { text-decoration:underline; }
+  footer .more { flex-basis:100%; display:flex; flex-wrap:wrap; gap:8px 16px; }
 
   @media (max-width:1000px) {
     .hero,.day .wrap,.faq .wrap,.when .lead { grid-template-columns:minmax(0,1fr); }
@@ -153,7 +156,7 @@
           <div>
             <p class="soon">Coming soon to the App Store</p>
             <h1>Your trip, <span>live.</span> From report to release.</h1>
-            <p class="lede">The trip app for flight attendants. Add your schedule from a screenshot and the rest fills itself in: delays and gate changes in red, the plane coming in, rest under the FAA rules, layovers, and pay with your rigs.</p>
+            <p class="lede">Orvix Cabin is the trip app for flight attendants. Add your schedule from a screenshot and the rest fills itself in: delays and gate changes in red, the plane coming in, rest under the FAA rules, layovers, and pay with your rigs.</p>
             <div class="cta">
               <a class="btn" href="mailto:info@orvixaero.com?subject=Tell%20me%20when%20Orvix%20Cabin%20is%20out">Tell me when it's out</a>
               <p class="note">From the team behind Orvix Aero, the pilot app. In English and Spanish.</p>
@@ -251,7 +254,9 @@
   </div>
 
   <footer>
-    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> &nbsp; <a href="/privacy.html#cabin">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></span></div>
+    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> &nbsp; <a href="/privacy.html#cabin">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></span>
+      <nav class="more" aria-label="More from Orvix Studios"><a href="/">Orvix Aero</a><a href="/jetpal/">Jetpal</a><a href="/family/">Orvix Family</a></nav>
+    </div>
   </footer>
 <script>try{var m=new URLSearchParams(location.search).get("me");if(m==="1")localStorage.setItem("orvix.me","1");if(m==="0")localStorage.removeItem("orvix.me");if(!localStorage.getItem("orvix.me")&&!/^(localhost|127\.)/.test(location.hostname)){var q=new URLSearchParams(location.search);fetch("https://uxnjglagrrprnsliyaed.supabase.co/functions/v1/site-hit",{method:"POST",keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,utm:{source:q.get("utm_source")||"",medium:q.get("utm_medium")||"",campaign:q.get("utm_campaign")||""}})}).catch(function(){})}}catch(e){}</script>
 </body>

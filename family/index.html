@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1630">
-<title>Orvix Family: Your pilot's trips, live</title>
-<meta name="description" content="Orvix Family shows the families of pilots where their pilot is, when they land and when they'll be home: live flight map, landing alerts, family chat and pickups. Free on the App Store.">
+<title>Orvix Family: Live Trips for Pilots' Families</title>
+<meta name="description" content="Orvix Family is the free app for people at home. It shows where your pilot is, when they land, and when they will be home, with alerts, chat, and pickups.">
 <link rel="canonical" href="https://orvixaero.com/family/">
 <link rel="icon" href="/family/icon.png">
 <link rel="apple-touch-icon" href="/family/icon.png">
@@ -26,7 +26,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"Orvix Family","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://apps.apple.com/app/id6825642968","publisher":{"@type":"Organization","name":"Orvix Studios LLC"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://orvixaero.com/#organization","name":"Orvix Studios","legalName":"Orvix Studios LLC","alternateName":"Orvix Aero","url":"https://orvixaero.com/","logo":"https://orvixaero.com/icon.png","email":"info@orvixaero.com","sameAs":["https://x.com/OrvixTeam","https://www.facebook.com/profile.php?id=61595560295276","https://www.reddit.com/user/OrvixTeam/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["SoftwareApplication","MobileApplication"],"name":"Orvix Family","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","url":"https://orvixaero.com/family/","installUrl":"https://apps.apple.com/app/id6825642968","description":"Orvix Family is the free app for people at home. It shows where a pilot is, when they land, and when they will be home.","publisher":{"@id":"https://orvixaero.com/#organization"},"offers":{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"}}</script>
 <style>
   :root {
     color-scheme:dark;
@@ -139,6 +140,7 @@
   footer { border-top:1px solid var(--line); padding:24px 0 36px; font-size:15px; color:var(--muted); }
   footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
   footer a { text-decoration:none; } footer a:hover { text-decoration:underline; }
+  footer .more { flex-basis:100%; display:flex; flex-wrap:wrap; gap:8px 16px; }
 
   @media (max-width:1000px) {
     .hero,.fam .wrap,.faq .wrap,.head { grid-template-columns:minmax(0,1fr); }
@@ -173,7 +175,7 @@
         <div class="hero">
           <div>
             <h1>Know when they land. <span>Know when they're home.</span></h1>
-            <p class="lede">Orvix Family shows you where your pilot is right now: flying, working, on a layover or home. Live flight map, landing alerts, family chat and pickups, all shared by your pilot.</p>
+            <p class="lede">Orvix Family is the free app for the people at home. It shows where your pilot is right now: flying, working, on a layover, or home, with a live flight map, landing alerts, family chat, and pickups.</p>
             <div class="cta">
               <a class="store" href="https://apps.apple.com/app/id6825642968"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" width="168" height="56" alt="Download Orvix Family on the App Store"></a>
               <p class="note">Free, no ads. Join with an invite code from a pilot who uses Orvix Aero.</p>
@@ -255,7 +257,9 @@
   </div>
 
   <footer>
-    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> &nbsp; <a href="/privacy.html#family">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></span></div>
+    <div class="wrap"><span>© 2026 Orvix Studios LLC</span><span><a href="mailto:info@orvixaero.com">info@orvixaero.com</a> &nbsp; <a href="/privacy.html#family">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></span>
+      <nav class="more" aria-label="More from Orvix Studios"><a href="/">Orvix Aero</a><a href="/jetpal/">Jetpal</a><a href="/cabin/">Orvix Cabin</a></nav>
+    </div>
   </footer>
 <script>try{var m=new URLSearchParams(location.search).get("me");if(m==="1")localStorage.setItem("orvix.me","1");if(m==="0")localStorage.removeItem("orvix.me");if(!localStorage.getItem("orvix.me")&&!/^(localhost|127\.)/.test(location.hostname)){var q=new URLSearchParams(location.search);fetch("https://uxnjglagrrprnsliyaed.supabase.co/functions/v1/site-hit",{method:"POST",keepalive:true,body:JSON.stringify({path:location.pathname,ref:document.referrer,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,utm:{source:q.get("utm_source")||"",medium:q.get("utm_medium")||"",campaign:q.get("utm_campaign")||""}})}).catch(function(){})}}catch(e){}</script>
 </body>

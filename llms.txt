@@ -1,0 +1,30 @@
+# Orvix Studios
+
+> Orvix Studios LLC makes Orvix Aero, Jetpal, Orvix Family, and Orvix Cabin. The public site for these apps is https://orvixaero.com/.
+
+## Products
+
+- [Orvix Aero](https://orvixaero.com/): Orvix Aero is the pilot logbook and trip app for airline, regional, Part 135, general aviation, and helicopter pilots. It reads a schedule from a screenshot, tracks the trip, checks FAR 117, and logs the flight. It runs on iPhone, iPad, the web, and Windows. The whole app is free for 3 days with no card, then Pro is free for a week on iPhone and iPad. After that, Pro is $9.99 a month or $79.99 a year, and one subscription covers iPhone, iPad, the web, and Windows. App Store: https://apps.apple.com/us/app/orvix-aero-pilot-logbook/id6824412999
+
+- [Jetpal](https://orvixaero.com/jetpal/): Jetpal is a free iPhone flight tracker for travelers. It follows delays, gates, bags, and the plane coming in, and includes games that play offline in the air. Jetpal Plus is $1.99 a month or $14.99 a year, with a 1-week free trial. App Store: https://apps.apple.com/app/jetpal-flight-tracker/id6840188524
+
+- [Orvix Family](https://orvixaero.com/family/): Orvix Family is the free companion app for the people at home. A pilot invites them from Orvix Aero. It shows where the pilot is, when they land, and when they will be home, with a live flight map, landing alerts, family chat, and pickups. App Store: https://apps.apple.com/app/id6825642968
+
+- [Orvix Cabin](https://orvixaero.com/cabin/): Orvix Cabin is the trip app for flight attendants. It is coming soon to the App Store. It covers delays and gates, the plane coming in, rest under the FAA flight attendant rules, layovers, pay, crashpads, and commuting.
+
+## Pages
+
+- [Privacy policy](https://orvixaero.com/privacy.html): How Orvix Studios collects, uses, and protects information in Orvix Aero, Orvix Family, Orvix Cabin, and Jetpal.
+- [Terms of use](https://orvixaero.com/terms.html): The agreement for using Orvix Aero, Orvix Family, Orvix Cabin, and orvixaero.com.
+- [Delete your account](https://orvixaero.com/delete-account.html): How to delete an Orvix Aero account and the data stored with it.
+- [Android test](https://orvixaero.com/android.html): How Android pilots join the closed Google Play test of Orvix Aero.
+- [Web app](https://orvixaero.com/app/): The Orvix Aero logbook and trip workspace in a browser. Sign-in required.
+
+## Company
+
+- Name: Orvix Studios LLC
+- Site: https://orvixaero.com/
+- Email: info@orvixaero.com
+- X: https://x.com/OrvixTeam
+- Facebook: https://www.facebook.com/profile.php?id=61595560295276
+- Reddit: https://www.reddit.com/user/OrvixTeam/
