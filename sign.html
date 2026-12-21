@@ -7,7 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instructor signature — Orvix Aero</title>
+<title>Instructor Signature for an Orvix Aero Log</title>
+<meta name="description" content="This page is where an instructor signs a flight or endorsement in a pilot's Orvix Aero logbook. It opens from a private link. No account is needed.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://orvixaero.com/#organization","name":"Orvix Studios","legalName":"Orvix Studios LLC","alternateName":"Orvix Aero","url":"https://orvixaero.com/","logo":"https://orvixaero.com/icon.png","email":"info@orvixaero.com","sameAs":["https://x.com/OrvixTeam","https://www.facebook.com/profile.php?id=61595560295276","https://www.reddit.com/user/OrvixTeam/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,7 +23,8 @@
   h2 { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 22px; margin: 28px 0 8px; }
   .lead { color: var(--ink-2); margin: 0 0 18px; }
   .card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; }
-  dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+  dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+  dd { overflow-wrap: anywhere; }
   dt { color: var(--ink-2); } dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
   .body { white-space: pre-wrap; }
   label { display: block; font-weight: 600; margin: 14px 0 4px; }
@@ -42,7 +45,8 @@
 <body>
 <div class="wrap">
   <a class="brand" href="/"><img src="logo.png" alt="Orvix Aero"></a>
-  <div id="app"><p>Loading…</p></div>
+  <div id="app"><p>This page is where an instructor signs a flight or endorsement in an Orvix Aero logbook. Loading…</p></div>
+  <p class="small"><a href="/">Orvix Aero</a> · <a href="/privacy.html">Privacy</a> · <a href="/cv.html">Shared flight time</a></p>
 </div>
 <script>
 (function () {

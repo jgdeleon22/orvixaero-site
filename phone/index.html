@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Orvix Aero · iPhone preview</title>
+<title>Orvix Aero iPhone Preview of the Web App</title>
+<meta name="description" content="This page is a private iPhone-sized preview of the Orvix Aero web app. It frames the signed-in app so the layout can be checked at a phone width.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://orvixaero.com/#organization","name":"Orvix Studios","legalName":"Orvix Studios LLC","alternateName":"Orvix Aero","url":"https://orvixaero.com/","logo":"https://orvixaero.com/icon.png","email":"info@orvixaero.com","sameAs":["https://x.com/OrvixTeam","https://www.facebook.com/profile.php?id=61595560295276","https://www.reddit.com/user/OrvixTeam/"]}</script>
 <link rel="icon" href="/app/favicon.ico">
 <style>
   :root { --bg: #050D17; --ink: #F2F6FA; --muted: #9DB2C5; --line: rgba(157,178,197,.18); --accent: #F76E19; }
@@ -31,6 +33,7 @@
   .phone.home .status { height: 20px; padding: 0 12px 2px; font-size: 12px; }
   .phone.home .homebar { display: none; }
   .note { color: var(--muted); max-width: 560px; text-align: center; font-size: 13px; }
+  .note a { color: var(--accent); }
 </style>
 </head>
 <body>
@@ -52,7 +55,7 @@
       <div class="homebar"><span></span></div>
     </div>
   </div>
-  <p class="note">This is the live app at phone width, so it shows the iPhone layout. Phone-only features (flight detection, push alerts, the native map) only work in the iPhone app. Use your mouse wheel to scroll.</p>
+  <p class="note">This page is a private iPhone-sized preview of the Orvix Aero web app. It shows the live app at phone width. Phone-only features (flight detection, push alerts, the native map) only work in the iPhone app. Use your mouse wheel to scroll. <a href="/">Orvix Aero home</a></p>
 </div>
 <script>
   var frame = document.getElementById('app');
@@ -62,7 +65,7 @@
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
     var w = +btn.dataset.w, h = +btn.dataset.h;
     // Shrink the whole phone if the window is too short to show it.
-    var scale = Math.min(1, (window.innerHeight - 150) / (h + 28));
+    var scale = Math.min(1, (window.innerHeight - 150) / (h + 28), (window.innerWidth - 32) / (w + 36));
     frame.style.width = w + 'px';
     var home = btn.hasAttribute('data-home');
     frame.style.height = (h - (home ? 20 : 54 + 34)) + 'px';

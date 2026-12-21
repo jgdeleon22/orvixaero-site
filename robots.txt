@@ -6,4 +6,6 @@ Disallow: /app/
 Disallow: /phone/
 
 Sitemap: https://orvixaero.com/sitemap.xml
+
+# Plain-language summary for assistants: https://orvixaero.com/llms.txt
 Disallow: /review/
