@@ -18,6 +18,8 @@
 - [Terms of use](https://orvixaero.com/terms.html): The agreement for using Orvix Aero, Orvix Family, Orvix Cabin, and orvixaero.com.
 - [Delete your account](https://orvixaero.com/delete-account.html): How to delete an Orvix Aero account and the data stored with it.
 - [Android test](https://orvixaero.com/android.html): How Android pilots join the closed Google Play test of Orvix Aero.
+- [FAR 117 calculator](https://orvixaero.com/far-117-calculator/): Free client-side FAR 117 FDP and rest calculator for unaugmented Table B limits, Table A flight time, and 10-hour rest. Planning aid only.
+- [LogTen Pro vs Orvix Aero](https://orvixaero.com/logten-pro-alternative/): Comparison of LogTen Pro and Orvix Aero for airline crew logbooks, including price, schedule import, FAR 117, and family sharing.
 - [Web app](https://orvixaero.com/app/): The Orvix Aero logbook and trip workspace in a browser. Sign-in required.
 
 ## Company
